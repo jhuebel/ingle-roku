@@ -1,13 +1,15 @@
-# Homeshelf terms of use
+# Seilf terms of use
+
+*Seilf Audiobook Player was called Homeshelf until version 1.6.0.*
 
 _Last updated: December 2026_
 
-By installing or using Homeshelf you agree to these terms.
+By installing or using Seilf you agree to these terms.
 
-1. **What it is.** Homeshelf is an independent, unofficial app for playing audiobooks from an
+1. **What it is.** Seilf is an independent, unofficial app for playing audiobooks from an
    Audiobookshelf server. It is not made, endorsed or supported by Audiobookshelf or by Roku, Inc.
    "Roku" is a trademark of Roku, Inc.
-2. **Your server and your content.** Homeshelf does not provide any audiobooks. You need your own
+2. **Your server and your content.** Seilf does not provide any audiobooks. You need your own
    (or someone else's, with permission) Audiobookshelf server. You are responsible for the
    content on it and for having the right to listen to it.
 3. **Licence.** The app's source code is published under the MIT licence in the project's

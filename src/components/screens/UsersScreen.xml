@@ -18,7 +18,7 @@
     <function name="highlight" />
   </interface>
   <children>
-    <Rectangle width="1920" height="1080" color="0x101014FF" />
+    <Rectangle width="1920" height="1080" color="0x0A1229FF" />
     <BrandPanel />
     <Label id="heading" translation="[926,120]" width="874" font="font:LargeBoldSystemFont" />
     <MarkupList

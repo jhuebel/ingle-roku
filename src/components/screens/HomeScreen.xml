@@ -18,7 +18,7 @@
 
     <LayoutGroup translation="[80,130]" itemSpacings="[10]">
       <Label id="title" width="1180" wrap="true" maxLines="2" font="font:LargeBoldSystemFont" />
-      <Label id="series" width="1180" font="font:SmallSystemFont" color="0xFFD54FFF" />
+      <Label id="series" width="1180" font="font:SmallSystemFont" color="0xE2B246FF" />
       <Label id="people" width="1180" />
       <Label id="facts" width="1180" font="font:SmallestSystemFont" color="0xC8C8D0FF" />
       <Label id="description" width="1180" wrap="true" maxLines="5" font="font:SmallestSystemFont" />

@@ -1,6 +1,6 @@
 {
-  "name": "homeshelf",
-  "version": "1.5.3",
+  "name": "seilf",
+  "version": "1.6.0",
   "private": true,
   "scripts": {
     "build": "bsc --project bsconfig.json",

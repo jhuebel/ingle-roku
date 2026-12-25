@@ -12,7 +12,7 @@
     <Poster id="cover" translation="[120,160]" width="760" height="760" loadDisplayMode="scaleToFit" />
     <Label id="title" translation="[980,130]" width="820" height="130" wrap="true" maxLines="2" vertAlign="bottom" font="font:LargeBoldSystemFont" />
     <Label id="author" translation="[980,272]" width="820" color="0xC8C8D0FF" />
-    <Label id="series" translation="[980,316]" width="820" color="0xFFD54FFF" font="font:SmallSystemFont" />
+    <Label id="series" translation="[980,316]" width="820" color="0xE2B246FF" font="font:SmallSystemFont" />
     <Group id="badges" translation="[980,358]" />
     <Clock id="clock" translation="[1680,44]" />
     <Label id="chapter" translation="[980,398]" width="820" horizAlign="center" font="font:MediumBoldSystemFont" />
@@ -35,7 +35,7 @@
     <PlayerButton id="sleep" translation="[1540,810]" size="90" />
     <PlayerButton id="stop" translation="[1710,810]" size="90" />
 
-    <Label id="state" translation="[980,970]" width="820" horizAlign="center" wrap="true" maxLines="2" font="font:SmallSystemFont" color="0xFFD54FFF" />
+    <Label id="state" translation="[980,970]" width="820" horizAlign="center" wrap="true" maxLines="2" font="font:SmallSystemFont" color="0xE2B246FF" />
     <Group id="panel" visible="false">
       <Rectangle translation="[960,0]" width="960" height="1080" color="0x181824F8" />
       <Label id="panelHeading" translation="[1040,100]" width="800" font="font:LargeBoldSystemFont" />

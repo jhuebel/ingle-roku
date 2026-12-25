@@ -3,7 +3,7 @@
 import "pkg:/source/lib/AppInfo.bs"
 
 sub init()
-    m.top.findNode("version").text = "Homeshelf " + appinfo.version()
+    m.top.findNode("version").text = "Seilf " + appinfo.version()
     for each id in ["keys", "content", "highlight", "labels"]
         m[id] = m.top.findNode(id)
     end for
@@ -66,9 +66,9 @@ sub paint()
     for i = 0 to m.rows.count() - 1
         row = m.rows[i]
         if i = m.index
-            colour = "0x101014FF"
+            colour = "0x0A1229FF"
         else if row.current
-            colour = "0xFFD54FFF"
+            colour = "0xE2B246FF"
         else
             colour = "0xE8E8F0FF"
         end if

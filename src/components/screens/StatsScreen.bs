@@ -125,7 +125,7 @@ end sub
 
 sub drawWeek(week as object, best as integer)
     m.chart.removeChildrenIndex(m.chart.getChildCount(), 0)
-    colours = ["0xFFD54FFF", "0x4A8BCBFF", "0xF4EFE0FF", "0xD66B63FF"]
+    colours = ["0xE2B246FF", "0x4A8BCBFF", "0xF4EFE0FF", "0xD66B63FF"]
     column = 874 / 7
     spineWidth = 84
     baseline = 300
@@ -144,7 +144,7 @@ sub drawWeek(week as object, best as integer)
                 outline.width = spineWidth + 10
                 outline.height = height + 5
                 ' white on every colour but the cream one, which is yellow
-                if i mod 4 = 2 then outline.color = "0xFFD54FFF" else outline.color = "0xFFFFFFFF"
+                if i mod 4 = 2 then outline.color = "0xE2B246FF" else outline.color = "0xFFFFFFFF"
             end if
             spine = m.chart.createChild("Rectangle")
             spine.translation = [left, top]
@@ -155,7 +155,7 @@ sub drawWeek(week as object, best as integer)
             slit.translation = [left + 16, top + 22]
             slit.width = spineWidth - 32
             slit.height = 8
-            slit.color = "0x101014FF"
+            slit.color = "0x0A1229FF"
             value = m.chart.createChild("Label")
             value.translation = [left - 20, top - 38]
             value.width = spineWidth + 40
@@ -170,7 +170,7 @@ sub drawWeek(week as object, best as integer)
         name.width = spineWidth + 40
         name.horizAlign = "center"
         name.font = "font:SmallSystemFont"
-        if day.today then name.color = "0xFFD54FFF" else name.color = "0xC8C8D0FF"
+        if day.today then name.color = "0xE2B246FF" else name.color = "0xC8C8D0FF"
         name.text = day.name
     end for
     ledge = m.chart.createChild("Rectangle")

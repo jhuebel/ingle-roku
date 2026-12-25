@@ -182,7 +182,7 @@ sub openSession(resumeAt as float)
     info = CreateObject("roDeviceInfo")
     ' keys are quoted: unquoted keys are lowercased and the server ignores them
     body = {
-        "deviceInfo": { "deviceId": info.GetChannelClientId(), "clientName": "Homeshelf", "clientVersion": appinfo.version() },
+        "deviceInfo": { "deviceId": info.GetChannelClientId(), "clientName": "Seilf", "clientVersion": appinfo.version() },
         "mediaPlayer": "roku",
         "forceTranscode": m.transcode,
         "supportedMimeTypes": ["audio/mpeg", "audio/mp4", "audio/aac", "audio/flac"]

@@ -36,8 +36,8 @@ sub paint()
     if m.top.lit
         m.circle.visible = true
         m.circle.blendColor = "0xFFFFFFFF"
-        m.glyph.blendColor = "0x101014FF"
-        m.middle.color = "0x101014FF"
+        m.glyph.blendColor = "0x0A1229FF"
+        m.middle.color = "0x0A1229FF"
         m.below.color = "0xFFFFFFFF"
     else
         m.circle.visible = m.top.primary

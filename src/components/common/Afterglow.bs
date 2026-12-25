@@ -106,7 +106,7 @@ sub refresh()
         m.icon.visible = true
         m.chapter.visible = false
         m.left.visible = false
-        ' the Homeshelf icon in the cover's place, and the time beside it in large type
+        ' the Seilf icon in the cover's place, and the time beside it in large type
         m.title.font = m.timeFont
         m.title.translation = [270, 40]
     end if
