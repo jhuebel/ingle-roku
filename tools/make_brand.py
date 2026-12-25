@@ -4,7 +4,7 @@ the screensaver's shelf, and the copy of the icon the README shows.
 
     python3 -I tools/make_brand.py
 
-The logo is leather-bound books with gilt bands on a walnut shelf above a row of triskeles, on St Patrick's blue. It is drawn
+The logo is leather-bound books with gilt bands on a walnut shelf above a small trefoil knot between two gold lines, on St Patrick's blue. It is drawn
 again in the Android TV app (tools/make_icons.py there); keep the two in step. The name is set in Noto Serif Bold and the rest in Noto Sans Bold.
 """
 import math
@@ -32,27 +32,18 @@ def line(d, pts, colour, width):
     for x, y in (pts[0], pts[-1]): d.ellipse((x - r, y - r, x + r, y + r), fill=colour)
 
 
-def triskele(cx, cy, R):
-    arms = []
-    for a in range(3):
-        base = a * 2 * math.pi / 3 - math.pi / 2
-        arms.append([(cx + R * (0.10 + 0.90 * (j / 40) ** 0.75) * math.cos(base + 3.1 * j / 40),
-                      cy + R * (0.10 + 0.90 * (j / 40) ** 0.75) * math.sin(base + 3.1 * j / 40)) for j in range(41)])
-    return arms
-
-
-def triskele_row(d, x0, x1, cy, R, w):
-    """A row of cream triskeles (three spirals) along the shelf."""
-    step = R * 2.7; n = int((x1 - x0) / step); x = x0 + ((x1 - x0) - (n - 1) * step) / 2
-    for i in range(n):
-        for pts in triskele(x + i * step, cy, R):
-            line(d, pts, INK, w * 1.6); line(d, pts, CREAM, w)
-            ex, ey = pts[-1]; r = w * .95
-            d.ellipse((ex - r - 3, ey - r - 3, ex + r + 3, ey + r + 3), fill=INK); d.ellipse((ex - r, ey - r, ex + r, ey + r), fill=CREAM)
+def knot_band(d, x0, x1, cy, R, w):
+    """Two thin gold lines with a small cream trefoil knot between them, under the shelf."""
+    mid = (x0 + x1) / 2; gap = R * 2.0
+    for xa, xb in ((x0 + 20, mid - gap), (mid + gap, x1 - 20)):
+        line(d, [(xa, cy), (xb, cy)], INK, w * .8 * 1.55); line(d, [(xa, cy), (xb, cy)], GOLD, w * .8)
+    pts = [(mid + R * 1.15 * (math.sin(t) + 2 * math.sin(2 * t)) / 3, cy - R * 1.15 * (math.cos(t) - 2 * math.cos(2 * t)) / 3)
+           for t in (i * 2 * math.pi / 200 for i in range(201))]
+    line(d, pts, INK, w * 1.55); line(d, pts, CREAM, w)
 
 
 def logo(width):
-    """Leather-bound books on a walnut shelf above a row of triskeles, on a transparent canvas `width` wide (aspect 1660:800)."""
+    """Leather-bound books on a walnut shelf above a small trefoil knot between two gold lines, on a transparent canvas `width` wide (aspect 1660:800)."""
     S = 4; W = int(width * S); k = W / 1660
     im = Image.new("RGBA", (W, int(800 * k)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     def at(x, y): return ((x + 100 - 250) * k, (y - 370) * k)
@@ -72,7 +63,7 @@ def logo(width):
     d.rounded_rectangle((0, sy - 3 * k, 1660 * k, sy + 39 * k), 21 * k, fill=INK)
     d.rounded_rectangle((3 * k, sy, 1657 * k, sy + 36 * k), 18 * k, fill=WALNUT)
     d.rectangle((26 * k, sy + 6 * k, 1634 * k, sy + 11 * k), fill=lighten(WALNUT, .18))
-    triskele_row(d, 20 * k, 1640 * k, (base + 110 - 370) * k, 45 * k, 12.4 * k)
+    knot_band(d, 20 * k, 1640 * k, (base + 110 - 370) * k, 36 * k, 10 * k)
     return im.resize((int(width), int(width * 800 / 1660)), Image.LANCZOS)
 
 
@@ -101,8 +92,8 @@ def text_c(im, text, cx, y, size, colour):
 def main():
     # the app icon: the shelf and the name
     icon = background(540, 405); put(icon, logo(400), 270, 38)
-    text_c(icon, "Seilf", 270, 238, 100, CREAM)
-    text_c(icon, "Audiobook Player", 270, 360, 28, GOLD)
+    text_c(icon, "Seilf", 270, 226, 100, CREAM)
+    text_c(icon, "Audiobook Player", 270, 350, 28, GOLD)
     icon.save(IMAGES / "icon_focus_fhd.png")
     # the README shows this copy; GitHub caches README pictures by address, so a changed icon needs a new file name
     icon.save(ROOT / "docs" / "seilf-icon.png")
@@ -110,13 +101,13 @@ def main():
     sd = Image.new("RGB", (246, 140), NIGHT); small = icon.resize((187, 140), Image.LANCZOS); sd.paste(small, ((246 - 187) // 2, 0)); sd.save(IMAGES / "icon_focus_sd.png")
     # the splash
     splash = background(1920, 1080); put(splash, logo(900), 960, 220)
-    text_c(splash, "Seilf", 960, 705, 150, CREAM)
-    text_c(splash, "Audiobook Player", 960, 890, 48, GOLD)
+    text_c(splash, "Seilf", 960, 680, 150, CREAM)
+    text_c(splash, "Audiobook Player", 960, 865, 48, GOLD)
     splash.save(IMAGES / "splash_fhd.png"); splash.resize((1280, 720), Image.LANCZOS).save(IMAGES / "splash_hd.png")
     # the left panel of the sign-in, user and settings screens (the name and tagline are labels laid on top)
     panel = background(806, 1080, corner=(0.0, 0.0), strength=0.85); put(panel, logo(560), 403, 170)
-    text_c(panel, "Seilf", 403, 470, 170, CREAM)
-    text_c(panel, "Audiobook Player", 403, 690, 50, GOLD)
+    text_c(panel, "Seilf", 403, 450, 170, CREAM)
+    text_c(panel, "Audiobook Player", 403, 670, 50, GOLD)
     panel.save(IMAGES / "signin_panel.png")
     background(806, 1080, corner=(0.0, 0.0), strength=0.85).save(IMAGES / "stats_panel.png")
     # the screensaver shows the shelf in place of a cover when nothing is loaded
