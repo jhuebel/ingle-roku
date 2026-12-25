@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Helper for Seilf device tests: probe | deploy | deploy-app | deploy-tests | log | screenshot | key NAME..."""
+"""Helper for Ingle device tests: probe | deploy | deploy-app | deploy-tests | log | screenshot | key NAME..."""
 import io, json, re, socket, sys, time, uuid, zipfile
 import urllib.error, urllib.parse, urllib.request
 from pathlib import Path
@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CAPTURES = ROOT / "captures"
 SECRET_KEYS = {"token", "accessToken", "refreshToken", "password", "tokenSecret"}
-DEVICE = {"deviceId": "absrock-probe", "clientName": "Seilf", "clientVersion": "0.0.1"}
+DEVICE = {"deviceId": "absrock-probe", "clientName": "Ingle", "clientVersion": "0.0.1"}
 
 
 def env():

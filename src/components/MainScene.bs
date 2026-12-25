@@ -7,7 +7,7 @@ import "pkg:/source/lib/Afterglow.bs"
 sub init()
     ' every screen sits on the same dark background unless it draws its own
     m.top.backgroundURI = ""
-    m.top.backgroundColor = "0x0A1229FF"
+    m.top.backgroundColor = "0x0B1321FF"
     m.screens = m.top.findNode("screens")
     m.message = m.top.findNode("message")
     m.retryMenu = m.top.findNode("retryMenu")
@@ -658,7 +658,7 @@ end function
 
 sub confirmExit()
     dialog = CreateObject("roSGNode", "StandardMessageDialog")
-    dialog.title = tr("Leave Seilf?")
+    dialog.title = tr("Leave Ingle?")
     if playerActive()
         dialog.message = [tr("Playback will stop.")]
         dialog.buttons = [tr("Keep listening"), tr("Leave")]

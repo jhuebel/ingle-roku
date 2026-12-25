@@ -70,12 +70,12 @@ sub paintFocus()
     end for
     m.focusHint.visible = m.top.highlighted
     if m.top.highlighted
-        m.edge.color = "0xE2B246FF"
-        m.background.color = "0x25335FFF"
+        m.edge.color = "0xD6AE5CFF"
+        m.background.color = "0x253A5CFF"
         m.focusHint.text = tr("OK: open player") + "     " + tr("Down: back")
     else
         m.edge.color = "0x606070FF"
-        m.background.color = "0x101A38FF"
+        m.background.color = "0x101B2EFF"
         if m.paused then m.playText.text = tr("Resume") else m.playText.text = tr("Pause")
         m.openText.text = tr("Replay 10 s")
     end if

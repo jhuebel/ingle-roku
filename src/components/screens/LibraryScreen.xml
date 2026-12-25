@@ -9,7 +9,7 @@
     <function name="refresh" />
   </interface>
   <children>
-    <Rectangle width="1920" height="1080" color="0x0A1229FF" />
+    <Rectangle width="1920" height="1080" color="0x0B1321FF" />
     <Label id="heading" translation="[110,60]" width="800" font="font:LargeBoldSystemFont" />
     <Label id="count" translation="[110,70]" width="880" horizAlign="right" />
     <Label id="status" translation="[110,520]" width="1700" horizAlign="center" wrap="true" maxLines="2" />

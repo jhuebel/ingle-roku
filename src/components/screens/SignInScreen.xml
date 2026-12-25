@@ -10,7 +10,7 @@
     <function name="refresh" />
   </interface>
   <children>
-    <Rectangle width="1920" height="1080" color="0x0A1229FF" />
+    <Rectangle width="1920" height="1080" color="0x0B1321FF" />
     <BrandPanel />
     <SignInForm id="form" translation="[926,0]" />
   </children>

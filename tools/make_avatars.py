@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw Seilf's own artwork with Pillow: book avatars, and app icon ideas.
+"""Draw Ingle's own artwork with Pillow: book avatars, and app icon ideas.
    python3 tools/make_avatars.py avatars   -> src/images/avatars/avatar_01..12.png
    python3 tools/make_avatars.py icons     -> docs/icon-ideas/icon_a..f.png
    (the app icon, splash and panels are drawn by tools/make_brand.py)

@@ -69,5 +69,5 @@ sub onFocusChange()
     ' the row is only lit while its own list has the focus (the screen has two lists)
     focused = m.top.focusPercent > 0.5 and m.top.itemHasFocus
     m.bar.visible = focused
-    if focused then m.back.color = "0x172345FF" else m.back.color = "0x101A38FF"
+    if focused then m.back.color = "0x17263EFF" else m.back.color = "0x101B2EFF"
 end sub

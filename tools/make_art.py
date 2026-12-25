@@ -91,7 +91,7 @@ def vignette(px, py, width=480, height=270):
     d = math.hypot((px - width * 0.92) / width, (py - height * 0.05) / height * 0.9)
     t = min(1.0, max(0.0, (d - 0.05) / 0.62))
     t = t * t * (3 - 2 * t)
-    return (10, 18, 41, int(255 * (0.15 + 0.85 * t)))
+    return (11, 19, 33, int(255 * (0.15 + 0.85 * t)))
 
 
 if __name__ == "__main__":
