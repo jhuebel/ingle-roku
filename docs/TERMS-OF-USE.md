@@ -1,15 +1,15 @@
-# Seilf terms of use
+# Ingle terms of use
 
-*Seilf Audiobook Player was called Homeshelf until version 1.6.0.*
+*Ingle Audiobook Player was called Homeshelf until version 1.6.0.*
 
 _Last updated: December 2026_
 
-By installing or using Seilf you agree to these terms.
+By installing or using Ingle you agree to these terms.
 
-1. **What it is.** Seilf is an independent, unofficial app for playing audiobooks from an
+1. **What it is.** Ingle is an independent, unofficial app for playing audiobooks from an
    Audiobookshelf server. It is not made, endorsed or supported by Audiobookshelf or by Roku, Inc.
    "Roku" is a trademark of Roku, Inc.
-2. **Your server and your content.** Seilf does not provide any audiobooks. You need your own
+2. **Your server and your content.** Ingle does not provide any audiobooks. You need your own
    (or someone else's, with permission) Audiobookshelf server. You are responsible for the
    content on it and for having the right to listen to it.
 3. **Licence.** The app's source code is published under the MIT licence in the project's
@@ -22,6 +22,6 @@ By installing or using Seilf you agree to these terms.
 6. **Acceptable use.** Do not use the app to break the law or to access a server or content you do
    not have permission to use.
 7. **Changes.** These terms may change. The current version is always in the project's repository.
-8. **Contact.** Questions can be raised as an issue at <https://github.com/jhuebel/seilf-roku/issues>.
+8. **Contact.** Questions can be raised as an issue at <https://github.com/jhuebel/ingle-roku/issues>.
 
 See also the [privacy policy](PRIVACY-POLICY.md).
