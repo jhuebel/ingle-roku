@@ -27,5 +27,6 @@
     <LabelList id="retryMenu" translation="[710,620]" itemSize="[500,64]" visible="false" />
     <Timer id="idleTimer" duration="10" repeat="true" control="start" />
     <Afterglow id="afterglow" visible="false" />
+    <Aurora id="aurora" visible="false" />
   </children>
 </component>

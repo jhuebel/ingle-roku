@@ -1,0 +1,106 @@
+' Mirrie Dancers: an aurora that drifts across a black screen, taking each of its six forms in
+' turn. A form fades in, stays a while, fades out, and the screen rests on true black before
+' the next one, so an OLED screen has most of its pixels off most of the time. Any button
+' brings the app back. What each form is made of is in source/lib/Aurora.bs.
+import "pkg:/source/lib/Aurora.bs"
+
+sub init()
+    for each id in ["scene", "keys", "fadeIn", "fadeOut", "second"]
+        m[id] = m.top.findNode(id)
+    end for
+    m.second.observeField("fire", "onSecond")
+    m.top.observeField("focusedChild", "onFocus")
+    m.index = 0
+    m.tick = 0
+    m.running = []
+end sub
+
+sub onFocus()
+    if m.top.hasFocus() then m.keys.setFocus(true)
+end sub
+
+sub begin()
+    ' a different form each time the screensaver comes on
+    m.index = Rnd(6) - 1
+    m.tick = 0
+    startForm()
+    m.second.control = "start"
+end sub
+
+sub finish()
+    m.second.control = "stop"
+    endForm()
+    m.fadeIn.control = "stop"
+    m.fadeOut.control = "stop"
+    m.scene.opacity = 0
+end sub
+
+' Nothing to give back between runs: the pictures are only held while a form shows.
+sub release()
+    endForm()
+end sub
+
+' Puts the form's pictures on screen, each with its own loops, and fades it in.
+sub startForm()
+    endForm()
+    specs = aurora.scenes()[m.index]
+    n = 0
+    for each spec in specs
+        id = "sprite" + n.toStr()
+        n = n + 1
+        picture = m.scene.createChild("Poster")
+        picture.id = id
+        picture.uri = spec.uri
+        picture.width = spec.w
+        picture.height = spec.h
+        picture.scaleRotateCenter = [spec.w / 2, spec.h / 2]
+        picture.translation = [spec.cx - spec.w / 2, spec.cy - spec.h / 2]
+        picture.opacity = spec.op
+        if spec.tint <> "" then picture.blendColor = spec.tint
+        for each motion in aurora.motions(spec, id)
+            loop = m.scene.createChild("Animation")
+            loop.duration = motion.duration
+            loop.repeat = true
+            loop.easeFunction = "linear"
+            interpolator = loop.createChild(motion.kind)
+            interpolator.key = motion.keys
+            interpolator.keyValue = motion.values
+            interpolator.fieldToInterp = motion.target
+            loop.control = "start"
+            m.running.push(loop)
+        end for
+    end for
+    m.scene.opacity = 0
+    m.fadeIn.control = "start"
+end sub
+
+' Takes the form away and lets go of its pictures.
+sub endForm()
+    for each loop in m.running
+        loop.control = "stop"
+    end for
+    m.running = []
+    m.scene.removeChildrenIndex(m.scene.getChildCount(), 0)
+end sub
+
+sub onSecond()
+    m.tick = m.tick + 1
+    if m.tick >= aurora.cycleSeconds()
+        m.tick = 0
+        m.index = (m.index + 1) mod aurora.scenes().count()
+        startForm()
+        return
+    end if
+    stage = aurora.stage(m.tick)
+    if stage = "out" and m.tick = 34
+        m.fadeOut.control = "start"
+    else if stage = "dark" and m.tick = 42
+        endForm()
+    end if
+end sub
+
+function onKeyEvent(key as string, press as boolean) as boolean
+    if press then m.top.wake = true
+    ' the button that wakes the screen does nothing else
+    return true
+end function

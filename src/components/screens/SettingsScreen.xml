@@ -38,10 +38,11 @@
       id="deviceList"
       translation="[926,784]"
       itemComponentName="SettingRow"
-      itemSize="[874,104]"
-      numRows="1"
+      itemSize="[874,92]"
+      itemSpacing="[0,10]"
+      numRows="2"
       wrap="false"
       drawFocusFeedback="false" />
-    <Label id="rokuNote" translation="[926,906]" width="874" height="90" wrap="true" maxLines="3" font="font:SmallestSystemFont" color="0x6B7A90FF" />
+    <Label id="rokuNote" translation="[926,986]" width="874" height="84" wrap="true" maxLines="2" font="font:SmallestSystemFont" color="0x6B7A90FF" />
   </children>
 </component>

@@ -35,6 +35,8 @@ sub init()
     m.clock = m.top.findNode("clock")
     m.afterglow = m.top.findNode("afterglow")
     m.afterglow.observeField("wake", "onAfterglowWake")
+    m.aurora = m.top.findNode("aurora")
+    m.aurora.observeField("wake", "onAfterglowWake")
     m.top.findNode("idleTimer").observeField("fire", "checkIdle")
     m.deviceSettings = device.defaults()
     m.mini.player = m.player
@@ -93,8 +95,9 @@ end sub
 ' largest thing the app holds that can be let go.
 sub onLowMemory()
     print "[memory] releasing the screensaver pictures"
-    if m.afterglow.visible then onAfterglowWake()
+    if m.afterglow.visible or m.aurora.visible then onAfterglowWake()
     m.afterglow.callFunc("release")
+    m.aurora.callFunc("release")
 end sub
 
 ' ---- the screensaver
@@ -113,13 +116,19 @@ end sub
 ' Every 10 seconds: has nothing been pressed for long enough? That is true whatever is on
 ' screen, because a still screen is what burns in, whether a book is playing, paused, or not loaded.
 sub checkIdle()
-    if m.afterglow.visible then return
+    if m.afterglow.visible or m.aurora.visible then return
     idle = CreateObject("roDeviceInfo").TimeSinceLastKeypress()
     if afterglow.shouldStart(idle, m.deviceSettings.screensaverMinutes, m.top.dialog <> invalid) then showAfterglow()
 end sub
 
 sub showAfterglow()
     m.focusBeforeGlow = focusedLeaf()
+    if m.deviceSettings.screensaverStyle = 1
+        m.aurora.visible = true
+        m.aurora.callFunc("begin")
+        m.aurora.setFocus(true)
+        return
+    end if
     m.afterglow.player = m.player
     m.afterglow.visible = true
     m.afterglow.callFunc("begin")
@@ -136,8 +145,13 @@ end sub
 
 ' Any button ends it, and the screen it covered gets focus back.
 sub onAfterglowWake()
-    m.afterglow.callFunc("finish")
-    m.afterglow.visible = false
+    if m.aurora.visible
+        m.aurora.callFunc("finish")
+        m.aurora.visible = false
+    else
+        m.afterglow.callFunc("finish")
+        m.afterglow.visible = false
+    end if
     if m.focusBeforeGlow <> invalid
         m.focusBeforeGlow.setFocus(true)
     else

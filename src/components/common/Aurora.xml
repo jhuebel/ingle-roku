@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="Aurora" extends="Group">
+  <interface>
+    <!-- set when a button is pressed -->
+    <field id="wake" type="boolean" alwaysNotify="true" />
+    <function name="begin" />
+    <function name="finish" />
+    <function name="release" />
+  </interface>
+  <children>
+    <!-- true black, so an OLED screen can switch the pixels off -->
+    <Rectangle width="1920" height="1080" color="0x000000FF" />
+    <Group id="scene" opacity="0" />
+    <Group id="keys" focusable="true" />
+    <Animation id="fadeIn" duration="8" easeFunction="inOutQuad">
+      <FloatFieldInterpolator key="[0.0,1.0]" keyValue="[0.0,1.0]" fieldToInterp="scene.opacity" />
+    </Animation>
+    <Animation id="fadeOut" duration="8" easeFunction="inOutQuad">
+      <FloatFieldInterpolator key="[0.0,1.0]" keyValue="[1.0,0.0]" fieldToInterp="scene.opacity" />
+    </Animation>
+    <Timer id="second" duration="1" repeat="true" />
+  </children>
+</component>
