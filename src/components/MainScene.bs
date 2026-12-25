@@ -248,6 +248,8 @@ sub showHome(account as object)
     screen = m.screens.createChild("HomeScreen")
     m.home = screen
     screen.observeField("navigate", "onNavigate")
+    screen.observeField("libraries", "onHomeLibraries")
+    screen.observeField("libraryId", "onHomeLibraries")
     screen.api = m.api
     screen.account = account
     screen.setFocus(true)
@@ -597,6 +599,7 @@ sub updateMini()
     if show then show = screen.subtype() <> "NowPlayingScreen" and screen.subtype() <> "SignInScreen" and screen.subtype() <> "UsersScreen"
     m.mini.visible = show
     showClock(screen)
+    updateRail()
     ' never leave focus on a panel that has gone away
     if not show and m.miniKeys.hasFocus()
         leaveMini()
@@ -631,7 +634,7 @@ end sub
 function onKeyEvent(key as string, press as boolean) as boolean
     if not press then return false
     ' the open sidebar handles its own keys; nothing behind it should react
-    if m.sidebar.visible
+    if m.sidebar.visible and not m.sidebar.collapsed
         if key = "play" and playerActive() then m.player.callFunc("togglePause", invalid)
         if key = "replay" and playerActive() then m.player.callFunc("skip", -10)
         return true

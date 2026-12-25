@@ -5,14 +5,16 @@
     <field id="sections" type="array" onChange="onSections" alwaysNotify="true" />
     <field id="chosen" type="assocarray" alwaysNotify="true" />
     <field id="closed" type="boolean" alwaysNotify="true" />
+    <!-- true: only a slim rail of icons, a hint that the sidebar is there -->
+    <field id="collapsed" type="boolean" value="true" onChange="onCollapsed" />
   </interface>
   <children>
     <Group id="keys" focusable="true" />
-    <Rectangle width="1920" height="1080" color="0x00000080" />
-    <Rectangle width="520" height="1080" color="0x1C1C26FA" />
-    <Label id="version" translation="[50,1010]" width="420" font="font:SmallestSystemFont" color="0x6B7A90FF" />
+    <Rectangle id="dim" width="1920" height="1080" color="0x00000080" />
+    <Rectangle id="panel" width="520" height="1080" color="0x1C1C26FA" />
+    <Label id="version" translation="[28,1010]" width="420" font="font:SmallestSystemFont" color="0x6B7A90FF" />
     <Group id="content">
-      <Poster id="highlight" uri="pkg:/images/nav/nav_pill.png" width="460" height="54" blendColor="0xD6AE5CFF" />
+      <Poster id="highlight" uri="pkg:/images/nav/nav_pill.png" width="484" height="54" blendColor="0xD6AE5CFF" />
       <Group id="labels" />
     </Group>
   </children>

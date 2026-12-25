@@ -4,13 +4,31 @@ import "pkg:/source/lib/AppInfo.bs"
 
 sub init()
     m.top.findNode("version").text = "Ingle " + appinfo.version()
-    for each id in ["keys", "content", "highlight", "labels"]
+    for each id in ["keys", "content", "highlight", "labels", "dim", "panel", "version"]
         m[id] = m.top.findNode(id)
     end for
     m.top.observeField("focusedChild", "onFocus")
     m.entries = []
     m.rows = []
+    m.texts = []
     m.index = 0
+end sub
+
+' The rail shows icons only; the open sidebar adds the labels, the highlight and the dimmed screen.
+sub onCollapsed()
+    applyCollapsed()
+    paint()
+end sub
+
+sub applyCollapsed()
+    collapsed = m.top.collapsed
+    m.dim.visible = not collapsed
+    m.version.visible = not collapsed
+    m.highlight.visible = not collapsed
+    if collapsed then m.panel.width = 76 else m.panel.width = 520
+    for each node in m.texts
+        node.visible = not collapsed
+    end for
 end sub
 
 sub onFocus()
@@ -21,6 +39,7 @@ sub onSections()
     m.labels.removeChildrenIndex(m.labels.getChildCount(), 0)
     m.entries = []
     m.rows = []
+    m.texts = []
     start = -1
     y = 40
     for each section in m.top.sections
@@ -28,17 +47,19 @@ sub onSections()
         heading.text = UCase(section.title)
         heading.font = "font:SmallestBoldSystemFont"
         heading.color = "0x8C9AB0FF"
-        heading.translation = [50, y + 8]
+        heading.translation = [28, y + 8]
+        m.texts.push(heading)
         y = y + 46
         for each entry in section.entries
             current = false
             if entry.doesExist("current") then current = entry.current
             label = m.labels.createChild("Label")
             label.text = entry.title
-            label.width = 330
+            label.width = 350
             label.height = 54
             label.vertAlign = "center"
-            label.translation = [112, y]
+            label.translation = [80, y]
+            m.texts.push(label)
             icon = invalid
             iconAcc = invalid
             if entry.doesExist("icon")
@@ -49,7 +70,7 @@ sub onSections()
                 for each part in [icon, iconAcc]
                     part.width = 36
                     part.height = 36
-                    part.translation = [52, y + 9]
+                    part.translation = [20, y + 9]
                 end for
             end if
             ' open on the current view rather than on the library row
@@ -62,7 +83,8 @@ sub onSections()
                 arrow.uri = "pkg:/images/nav/nav_chevron.png"
                 arrow.width = 34
                 arrow.height = 34
-                arrow.translation = [446, y + 10]
+                arrow.translation = [450, y + 10]
+                m.texts.push(arrow)
             end if
             m.rows.push({ label: label, y: y, current: current, arrow: arrow, icon: icon, iconAcc: iconAcc })
             y = y + 54
@@ -71,6 +93,7 @@ sub onSections()
     end for
     m.index = 0
     if start >= 0 then m.index = start
+    applyCollapsed()
     paint()
 end sub
 
@@ -79,7 +102,14 @@ sub paint()
     for i = 0 to m.rows.count() - 1
         row = m.rows[i]
         accent = "0xD6AE5CFF"
-        if i = m.index
+        if m.top.collapsed
+            colour = "0xE6EBF3B3"
+            accent = "0xD6AE5CB3"
+            if row.current
+                colour = "0xD6AE5CFF"
+                accent = colour
+            end if
+        else if i = m.index
             colour = "0x0B1321FF"
             accent = colour
         else if row.current
@@ -95,7 +125,7 @@ sub paint()
         if row.arrow <> invalid then row.arrow.blendColor = colour
     end for
     top = m.rows[m.index].y
-    m.highlight.translation = [30, top]
+    m.highlight.translation = [8, top]
     ' scroll when there is more than a screenful
     shift = 0
     if top > 960 then shift = 960 - top

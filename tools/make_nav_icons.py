@@ -93,7 +93,7 @@ for fn, name in ((home, "home"), (books, "books"), (series, "series"), (authors,
     make(fn, name)
 
 if len(sys.argv) > 3 and sys.argv[3] == "pill":      # Roku: the gold highlight behind the focused row
-    W, H, k = 460, 54, 4
+    W, H, k = 484, 54, 4
     pill = Image.new("RGBA", (W * k, H * k), (255, 255, 255, 0))
     ImageDraw.Draw(pill).rounded_rectangle((0, 0, W * k - 1, H * k - 1), H * k // 2, fill=(255, 255, 255, 255))
     pill.resize((W, H), Image.LANCZOS).save(os.path.join(OUT, "nav_pill.png"))
