@@ -22,6 +22,6 @@ By installing or using Seilf you agree to these terms.
 6. **Acceptable use.** Do not use the app to break the law or to access a server or content you do
    not have permission to use.
 7. **Changes.** These terms may change. The current version is always in the project's repository.
-8. **Contact.** Questions can be raised as an issue at <https://github.com/jhuebel/homeshelf/issues>.
+8. **Contact.** Questions can be raised as an issue at <https://github.com/jhuebel/seilf-roku/issues>.
 
 See also the [privacy policy](PRIVACY-POLICY.md).

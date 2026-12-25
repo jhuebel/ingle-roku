@@ -63,4 +63,4 @@ date at the top.
 
 ## Contact
 Questions or concerns: please open an issue at
-<https://github.com/jhuebel/homeshelf/issues>.
+<https://github.com/jhuebel/seilf-roku/issues>.
