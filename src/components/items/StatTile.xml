@@ -7,6 +7,6 @@
   <children>
     <Rectangle width="280" height="104" color="0x101B2EFF" />
     <Label id="value" translation="[22,10]" width="240" height="52" font="font:LargeBoldSystemFont" />
-    <Label id="caption" translation="[22,64]" width="240" height="30" font="font:SmallestSystemFont" color="0xC8C8D0FF" />
+    <Label id="caption" translation="[22,64]" width="240" height="30" font="font:SmallestSystemFont" color="0xC9D1DEFF" />
   </children>
 </component>

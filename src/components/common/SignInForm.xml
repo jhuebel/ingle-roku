@@ -21,6 +21,6 @@
       wrap="false"
       drawFocusFeedback="false" />
     <Label id="warning" translation="[0,870]" width="874" wrap="true" maxLines="2" font="font:SmallSystemFont" color="0xD6AE5CFF" />
-    <Label id="status" translation="[0,950]" width="874" wrap="true" maxLines="2" font="font:SmallSystemFont" color="0xC8C8D0FF" />
+    <Label id="status" translation="[0,950]" width="874" wrap="true" maxLines="2" font="font:SmallSystemFont" color="0xC9D1DEFF" />
   </children>
 </component>

@@ -44,6 +44,6 @@ sub paint()
         m.circle.blendColor = "0xFFFFFF30"
         m.glyph.blendColor = "0xFFFFFFFF"
         m.middle.color = "0xFFFFFFFF"
-        m.below.color = "0xB8B8C4FF"
+        m.below.color = "0xB4BECFFF"
     end if
 end sub

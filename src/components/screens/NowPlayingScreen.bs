@@ -118,7 +118,7 @@ sub showBadges(text as string)
     for each item in text.split("|")
         label = CreateObject("roSGNode", "Label")
         label.font = "font:SmallestSystemFont"
-        label.color = "0xE8E8F0FF"
+        label.color = "0xE6EBF3FF"
         label.text = item
         width = Int(label.boundingRect().width) + 28
         pill = m.badges.createChild("Rectangle")

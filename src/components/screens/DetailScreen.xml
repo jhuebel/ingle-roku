@@ -16,8 +16,8 @@
       <Label id="title" width="940" wrap="true" maxLines="2" font="font:LargeBoldSystemFont" />
       <Label id="series" width="940" font="font:SmallSystemFont" color="0xD6AE5CFF" />
       <Label id="author" width="940" />
-      <Label id="narrator" width="940" font="font:SmallSystemFont" color="0xC8C8D0FF" />
-      <Label id="facts" width="940" font="font:SmallSystemFont" color="0xC8C8D0FF" />
+      <Label id="narrator" width="940" font="font:SmallSystemFont" color="0xC9D1DEFF" />
+      <Label id="facts" width="940" font="font:SmallSystemFont" color="0xC9D1DEFF" />
       <Label id="progress" width="940" font="font:SmallSystemFont" color="0xD6AE5CFF" />
       <Label id="description" width="940" wrap="true" maxLines="8" font="font:SmallestSystemFont" />
     </LayoutGroup>

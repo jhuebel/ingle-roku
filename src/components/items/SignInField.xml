@@ -7,7 +7,7 @@
   <children>
     <Rectangle id="back" width="874" height="104" color="0x101B2EFF" />
     <Rectangle id="bar" width="8" height="104" color="0xD6AE5CFF" visible="false" />
-    <Label id="label" translation="[32,14]" width="810" height="32" font="font:SmallSystemFont" color="0xC8C8D0FF" />
+    <Label id="label" translation="[32,14]" width="810" height="32" font="font:SmallSystemFont" color="0xC9D1DEFF" />
     <Label id="value" translation="[32,46]" width="810" height="44" font="font:MediumSystemFont" color="0xFFFFFFFF" />
     <Label id="action" width="874" height="104" horizAlign="center" vertAlign="center" font="font:MediumBoldSystemFont" color="0x0B1321FF" visible="false" />
   </children>

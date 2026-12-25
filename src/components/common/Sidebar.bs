@@ -27,7 +27,7 @@ sub onSections()
         heading = m.labels.createChild("Label")
         heading.text = UCase(section.title)
         heading.font = "font:SmallestBoldSystemFont"
-        heading.color = "0x8080A0FF"
+        heading.color = "0x8C9AB0FF"
         heading.translation = [50, y + 8]
         y = y + 46
         for each entry in section.entries
@@ -70,7 +70,7 @@ sub paint()
         else if row.current
             colour = "0xD6AE5CFF"
         else
-            colour = "0xE8E8F0FF"
+            colour = "0xE6EBF3FF"
         end if
         row.label.color = colour
         if row.arrow <> invalid then row.arrow.blendColor = colour

@@ -10,7 +10,7 @@ sub init()
     small.uri = "font:SystemFontFile"
     small.size = 20
     m.detail.font = small
-    m.detail.color = "0xC8C8D0FF"
+    m.detail.color = "0xC9D1DEFF"
     m.cover.setCertificatesFile("common:/certs/ca-bundle.crt")
     m.paused = false
     m.wired = false
@@ -74,7 +74,7 @@ sub paintFocus()
         m.background.color = "0x253A5CFF"
         m.focusHint.text = tr("OK: open player") + "     " + tr("Down: back")
     else
-        m.edge.color = "0x606070FF"
+        m.edge.color = "0x5B6B82FF"
         m.background.color = "0x101B2EFF"
         if m.paused then m.playText.text = tr("Resume") else m.playText.text = tr("Pause")
         m.openText.text = tr("Replay 10 s")

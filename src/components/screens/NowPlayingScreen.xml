@@ -11,7 +11,7 @@
     <Wash id="wash" />
     <Poster id="cover" translation="[120,160]" width="760" height="760" loadDisplayMode="scaleToFit" />
     <Label id="title" translation="[980,130]" width="820" height="130" wrap="true" maxLines="2" vertAlign="bottom" font="font:LargeBoldSystemFont" />
-    <Label id="author" translation="[980,272]" width="820" color="0xC8C8D0FF" />
+    <Label id="author" translation="[980,272]" width="820" color="0xC9D1DEFF" />
     <Label id="series" translation="[980,316]" width="820" color="0xD6AE5CFF" font="font:SmallSystemFont" />
     <Group id="badges" translation="[980,358]" />
     <Clock id="clock" translation="[1680,44]" />
@@ -20,7 +20,7 @@
     <Rectangle id="bar" translation="[980,460]" width="0" height="8" color="0xFFFFFFFF" />
     <Poster id="knob" uri="pkg:/images/circle.png" width="22" height="22" translation="[969,453]" />
     <Label id="elapsed" translation="[980,486]" width="240" font="font:SmallSystemFont" />
-    <Label id="total" translation="[1190,486]" width="400" horizAlign="center" font="font:SmallSystemFont" color="0xC8C8D0FF" />
+    <Label id="total" translation="[1190,486]" width="400" horizAlign="center" font="font:SmallSystemFont" color="0xC9D1DEFF" />
     <Label id="remaining" translation="[1560,486]" width="240" horizAlign="right" font="font:SmallSystemFont" />
 
     <PlayerButton id="previous" translation="[1015,610]" />

@@ -8,6 +8,22 @@ sub init()
     ' every screen sits on the same dark background unless it draws its own
     m.top.backgroundURI = ""
     m.top.backgroundColor = "0x0B1321FF"
+    ' the system dialogs (keyboard, PIN, confirmations) take their colours from this palette
+    palette = CreateObject("roSGNode", "RSGPalette")
+    palette.colors = {
+        "DialogBackgroundColor": "0x101B2EFF",
+        "DialogItemColor": "0xE6EBF3FF",
+        "DialogTextColor": "0xE6EBF3FF",
+        "DialogFocusColor": "0xD6AE5CFF",
+        "DialogFocusItemColor": "0x0B1321FF",
+        "DialogSecondaryTextColor": "0x8C9AB0FF",
+        "DialogSecondaryItemColor": "0xC9D1DEFF",
+        "DialogFootprintColor": "0x1E304EFF",
+        "DialogKeyboardColor": "0x17263EFF",
+        "DialogKeyColor": "0xE6EBF3FF",
+        "DialogKeyFocusColor": "0xD6AE5CFF",
+    }
+    m.top.palette = palette
     m.screens = m.top.findNode("screens")
     m.message = m.top.findNode("message")
     m.retryMenu = m.top.findNode("retryMenu")

@@ -9,7 +9,7 @@
     <Rectangle id="bar" width="8" height="104" color="0xD6AE5CFF" visible="false" />
     <Poster id="picture" translation="[32,12]" width="80" height="80" loadDisplayMode="scaleToFill" />
     <Label id="name" translation="[136,14]" width="640" height="44" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
-    <Label id="sub" translation="[136,58]" width="640" height="32" font="font:SmallSystemFont" color="0xC8C8D0FF" />
+    <Label id="sub" translation="[136,58]" width="640" height="32" font="font:SmallSystemFont" color="0xC9D1DEFF" />
     <Poster id="lock" uri="pkg:/images/lock.png" translation="[798,32]" width="40" height="40" visible="false" />
   </children>
 </component>

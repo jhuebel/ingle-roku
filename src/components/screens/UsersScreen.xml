@@ -31,7 +31,7 @@
       vertFocusAnimationStyle="floatingFocus"
       wrap="false"
       drawFocusFeedback="false" />
-    <Label id="status" translation="[926,960]" width="874" wrap="true" maxLines="2" font="font:SmallSystemFont" color="0xC8C8D0FF" />
+    <Label id="status" translation="[926,960]" width="874" wrap="true" maxLines="2" font="font:SmallSystemFont" color="0xC9D1DEFF" />
     <SignInForm id="form" translation="[926,0]" visible="false" cancellable="true" />
   </children>
 </component>

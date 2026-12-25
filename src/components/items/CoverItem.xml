@@ -7,8 +7,8 @@
   </interface>
   <children>
     <!-- placeholder only: covers may be square or tall, and are shown in their own shape -->
-    <Rectangle id="placeholder" width="240" height="240" color="0x40404CFF" />
-    <Label id="initials" width="240" height="240" horizAlign="center" vertAlign="center" font="font:LargeBoldSystemFont" color="0xB0B0C0FF" visible="false" />
+    <Rectangle id="placeholder" width="240" height="240" color="0x253A5CFF" />
+    <Label id="initials" width="240" height="240" horizAlign="center" vertAlign="center" font="font:LargeBoldSystemFont" color="0xB4BECFFF" visible="false" />
     <Poster id="poster" width="240" height="240" loadDisplayMode="scaleToFit" />
     <Rectangle id="barBack" height="7" color="0x000000C0" visible="false" />
     <Rectangle id="barFill" height="7" color="0xD6AE5CFF" visible="false" />

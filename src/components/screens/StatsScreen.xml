@@ -11,15 +11,15 @@
     <Rectangle width="1920" height="1080" color="0x0B1321FF" />
     <Poster id="panel" uri="pkg:/images/stats_panel.png" width="806" height="1080" />
     <Group id="summary" visible="false">
-      <Label id="kicker" translation="[0,236]" width="806" horizAlign="center" font="font:SmallBoldSystemFont" color="0xC8C8D0FF" />
+      <Label id="kicker" translation="[0,236]" width="806" horizAlign="center" font="font:SmallBoldSystemFont" color="0xC9D1DEFF" />
       <Label id="streak" translation="[0,270]" width="806" height="270" horizAlign="center" vertAlign="center" color="0xD6AE5CFF" />
       <Label id="streakLabel" translation="[0,550]" width="806" horizAlign="center" font="font:LargeBoldSystemFont" color="0xF4EFE0FF" />
       <Label id="days" translation="[53,690]" width="230" horizAlign="center" font="font:MediumBoldSystemFont" />
-      <Label id="daysLabel" translation="[53,736]" width="230" horizAlign="center" font="font:SmallestSystemFont" color="0xC8C8D0FF" />
+      <Label id="daysLabel" translation="[53,736]" width="230" horizAlign="center" font="font:SmallestSystemFont" color="0xC9D1DEFF" />
       <Label id="total" translation="[288,690]" width="230" horizAlign="center" font="font:MediumBoldSystemFont" />
-      <Label id="totalLabel" translation="[288,736]" width="230" horizAlign="center" font="font:SmallestSystemFont" color="0xC8C8D0FF" />
+      <Label id="totalLabel" translation="[288,736]" width="230" horizAlign="center" font="font:SmallestSystemFont" color="0xC9D1DEFF" />
       <Label id="books" translation="[523,690]" width="230" horizAlign="center" font="font:MediumBoldSystemFont" />
-      <Label id="booksLabel" translation="[523,736]" width="230" horizAlign="center" font="font:SmallestSystemFont" color="0xC8C8D0FF" />
+      <Label id="booksLabel" translation="[523,736]" width="230" horizAlign="center" font="font:SmallestSystemFont" color="0xC9D1DEFF" />
     </Group>
     <Group id="content" translation="[926,0]" visible="false">
       <Label id="weekHeading" translation="[0,70]" width="874" font="font:MediumBoldSystemFont" />
@@ -39,6 +39,6 @@
         wrap="false"
         drawFocusFeedback="false" />
     </Group>
-    <Label id="status" translation="[926,500]" width="874" wrap="true" maxLines="3" font="font:MediumSystemFont" color="0xC8C8D0FF" />
+    <Label id="status" translation="[926,500]" width="874" wrap="true" maxLines="3" font="font:MediumSystemFont" color="0xC9D1DEFF" />
   </children>
 </component>

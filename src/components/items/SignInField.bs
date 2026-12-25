@@ -16,7 +16,7 @@ sub onContent()
     m.action.text = content.title
     m.label.text = content.title
     m.value.text = content.description
-    if content.isEmpty then m.value.color = "0x606070FF" else m.value.color = "0xFFFFFFFF"
+    if content.isEmpty then m.value.color = "0x5B6B82FF" else m.value.color = "0xFFFFFFFF"
     onFocusChange()
 end sub
 
