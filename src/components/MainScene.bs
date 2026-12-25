@@ -124,6 +124,7 @@ end sub
 sub showAfterglow()
     m.focusBeforeGlow = focusedLeaf()
     if m.deviceSettings.screensaverStyle = 1
+        m.aurora.player = m.player
         m.aurora.visible = true
         m.aurora.callFunc("begin")
         m.aurora.setFocus(true)

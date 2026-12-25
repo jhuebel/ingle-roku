@@ -41,7 +41,7 @@ If you enjoy Ingle, you can support its development:
   brings the app back. Set the delay (or Off) in Settings.
 - **Mirrie Dancers** (the default screensaver), a slow, diffuse aurora on true black. It drifts through the six
   forms of the northern lights (banding, beaming, corona, substorm, swirling and a pulsing haze) and rests on
-  black between them. Choose it or Afterglow under *Screensaver style* in Settings.
+  black between them. The book's cover, title, chapter and time left drift through it, as in Afterglow. Choose it or Afterglow under *Screensaver style* in Settings.
 - **Switch user** and **Sign out** ask first when a book is playing, then stop it and save your place.
 - A sidebar (press **Left**) with your library, browsing, your stats, settings and account.
   With more than one library, the top row shows the current one and opens a list to switch.

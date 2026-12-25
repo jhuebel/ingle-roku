@@ -3,11 +3,23 @@
 ' the next one, so an OLED screen has most of its pixels off most of the time. Any button
 ' brings the app back. What each form is made of is in source/lib/Aurora.bs.
 import "pkg:/source/lib/Aurora.bs"
+import "pkg:/source/lib/Playback.bs"
+import "pkg:/source/lib/Books.bs"
+import "pkg:/source/lib/ClockText.bs"
 
 sub init()
-    for each id in ["scene", "keys", "fadeIn", "fadeOut", "second"]
+    for each id in ["scene", "keys", "fadeIn", "fadeOut", "second", "book", "cover", "icon", "title", "chapter", "left", "bookIn", "bookOut"]
         m[id] = m.top.findNode(id)
     end for
+    m.cover.setCertificatesFile("common:/certs/ca-bundle.crt")
+    ' the time, shown big when no book is loaded
+    m.timeFont = CreateObject("roSGNode", "Font")
+    m.timeFont.uri = "font:BoldSystemFontFile"
+    m.timeFont.size = 96
+    ' where the book appears, one place after another
+    m.places = [[300, 300], [760, 560], [420, 200], [820, 300], [360, 600]]
+    m.place = 0
+    m.bookTick = 0
     m.second.observeField("fire", "onSecond")
     m.top.observeField("focusedChild", "onFocus")
     m.index = 0
@@ -23,7 +35,11 @@ sub begin()
     ' a different form each time the screensaver comes on
     m.index = Rnd(6) - 1
     m.tick = 0
+    m.bookTick = 0
+    m.book.opacity = 0
     startForm()
+    refresh()
+    onBook()
     m.second.control = "start"
 end sub
 
@@ -32,7 +48,10 @@ sub finish()
     endForm()
     m.fadeIn.control = "stop"
     m.fadeOut.control = "stop"
+    m.bookIn.control = "stop"
+    m.bookOut.control = "stop"
     m.scene.opacity = 0
+    m.cover.uri = ""
 end sub
 
 ' Nothing to give back between runs: the pictures are only held while a form shows.
@@ -84,6 +103,7 @@ sub endForm()
 end sub
 
 sub onSecond()
+    onBook()
     m.tick = m.tick + 1
     if m.tick >= aurora.cycleSeconds()
         m.tick = 0
@@ -97,6 +117,66 @@ sub onSecond()
     else if stage = "dark" and m.tick = 42
         endForm()
     end if
+end sub
+
+' Is a book loaded, playing or paused? With none, the time takes its place.
+function hasBook() as boolean
+    player = m.top.player
+    if player = invalid or player.book = invalid or player.book.title = invalid then return false
+    if player.status = invalid or player.status.state = invalid or player.status.state = "idle" then return false
+    return true
+end function
+
+' What the drifting block shows: the book (cover, name, chapter, time left), or the Ingle shelf and the time.
+sub refresh()
+    if hasBook()
+        book = m.top.player.book
+        m.icon.visible = false
+        m.cover.visible = true
+        if m.cover.uri <> book.coverUrl then m.cover.uri = book.coverUrl
+        m.title.font = "font:MediumBoldSystemFont"
+        m.title.translation = [200, 10]
+        if m.title.text <> book.title then m.title.text = book.title
+        m.chapter.visible = true
+        m.left.visible = true
+    else
+        m.cover.visible = false
+        m.cover.uri = ""
+        m.icon.visible = true
+        m.chapter.visible = false
+        m.left.visible = false
+        m.title.font = m.timeFont
+        m.title.translation = [270, 40]
+    end if
+end sub
+
+' Once a second: keep the text up to date, and run the block's cycle of appearing in a new
+' place, staying a while, and fading out.
+sub onBook()
+    refresh()
+    player = m.top.player
+    if not hasBook()
+        m.title.text = clocktext.now()
+    else if player.status.duration <> invalid
+        status = player.status
+        book = player.book
+        chapterText = ""
+        if book <> invalid and book.chapters <> invalid
+            index = playback.chapterIndex(book.chapters, status.time)
+            if index >= 0 then chapterText = book.chapters[index].title
+        end if
+        m.chapter.text = chapterText
+        m.left.text = books.durationText(status.duration - status.time) + " " + tr("left")
+    end if
+    phase = m.bookTick mod 60
+    if phase = 0
+        m.book.translation = m.places[m.place mod m.places.count()]
+        m.place = m.place + 1
+        m.bookIn.control = "start"
+    else if phase = 28
+        m.bookOut.control = "start"
+    end if
+    m.bookTick = m.bookTick + 1
 end sub
 
 function onKeyEvent(key as string, press as boolean) as boolean
