@@ -26,7 +26,7 @@ sub paint()
         tint = "0xFFFFFFFF"
         m.label.color = "0x0A1229FF"
     else
-        tint = "0x3C3C4AFF"
+        tint = "0x2B3A6BFF"
         m.label.color = "0xFFFFFFFF"
     end if
     m.left.blendColor = tint

@@ -71,7 +71,7 @@ sub paintFocus()
     m.focusHint.visible = m.top.highlighted
     if m.top.highlighted
         m.edge.color = "0xE2B246FF"
-        m.background.color = "0x34344AFF"
+        m.background.color = "0x25335FFF"
         m.focusHint.text = tr("OK: open player") + "     " + tr("Down: back")
     else
         m.edge.color = "0x606070FF"
