@@ -12,7 +12,7 @@
     <Rectangle width="520" height="1080" color="0x1C1C26FA" />
     <Label id="version" translation="[50,1010]" width="420" font="font:SmallestSystemFont" color="0x6B7A90FF" />
     <Group id="content">
-      <Rectangle id="highlight" width="460" height="54" color="0xEDF1F6FF" />
+      <Poster id="highlight" uri="pkg:/images/nav/nav_pill.png" width="460" height="54" blendColor="0xD6AE5CFF" />
       <Group id="labels" />
     </Group>
   </children>

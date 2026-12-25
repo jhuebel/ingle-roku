@@ -35,10 +35,23 @@ sub onSections()
             if entry.doesExist("current") then current = entry.current
             label = m.labels.createChild("Label")
             label.text = entry.title
-            label.width = 420
+            label.width = 330
             label.height = 54
             label.vertAlign = "center"
-            label.translation = [50, y]
+            label.translation = [112, y]
+            icon = invalid
+            iconAcc = invalid
+            if entry.doesExist("icon")
+                icon = m.labels.createChild("Poster")
+                icon.uri = "pkg:/images/nav/nav_" + entry.icon + ".png"
+                iconAcc = m.labels.createChild("Poster")
+                iconAcc.uri = "pkg:/images/nav/nav_" + entry.icon + "_acc.png"
+                for each part in [icon, iconAcc]
+                    part.width = 36
+                    part.height = 36
+                    part.translation = [52, y + 9]
+                end for
+            end if
             ' open on the current view rather than on the library row
             if current and start < 0 and entry.action <> "library" and entry.action <> "pickLibrary" then start = m.entries.count()
             m.entries.push(entry)
@@ -46,12 +59,12 @@ sub onSections()
             ' an arrow marks a row that opens a list of choices
             if entry.doesExist("chevron") and entry.chevron
                 arrow = m.labels.createChild("Poster")
-                arrow.uri = "pkg:/images/chevron_down.png"
+                arrow.uri = "pkg:/images/nav/nav_chevron.png"
                 arrow.width = 34
                 arrow.height = 34
-                arrow.translation = [440, y + 10]
+                arrow.translation = [446, y + 10]
             end if
-            m.rows.push({ label: label, y: y, current: current, arrow: arrow })
+            m.rows.push({ label: label, y: y, current: current, arrow: arrow, icon: icon, iconAcc: iconAcc })
             y = y + 54
         end for
         y = y + 16
@@ -65,14 +78,20 @@ sub paint()
     if m.rows.count() = 0 then return
     for i = 0 to m.rows.count() - 1
         row = m.rows[i]
+        accent = "0xD6AE5CFF"
         if i = m.index
             colour = "0x0B1321FF"
+            accent = colour
         else if row.current
             colour = "0xD6AE5CFF"
         else
             colour = "0xE6EBF3FF"
         end if
         row.label.color = colour
+        if row.icon <> invalid
+            row.icon.blendColor = colour
+            row.iconAcc.blendColor = accent
+        end if
         if row.arrow <> invalid then row.arrow.blendColor = colour
     end for
     top = m.rows[m.index].y
