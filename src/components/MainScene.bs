@@ -298,6 +298,7 @@ sub onScreenClosed(event as object)
     screen.visible = true
     screen.setFocus(true)
     refreshSettingsScreen()
+    giveLive(screen)
     screen.callFunc("refresh", invalid)
     updateMini()
 end sub
@@ -621,6 +622,7 @@ sub navigate(target as object)
     else if target.screen = "detail"
         screen = pushScreen("DetailScreen")
         screen.api = m.api
+        giveLive(screen)
         screen.params = target
         screen.setFocus(true)
     else if target.screen = "play"
@@ -634,6 +636,15 @@ sub navigate(target as object)
 end sub
 
 ' ---- playing while browsing
+
+' A book detail screen is told which book is loaded in the player, because the server may not
+' have saved a place for it yet and the screen should show it as started.
+sub giveLive(screen as object)
+    if screen.subtype() <> "DetailScreen" then return
+    live = {}
+    if playerActive() and m.player.status.itemId <> invalid then live = { "itemId": m.player.status.itemId, "time": m.player.status.time }
+    screen.live = live
+end sub
 
 function playerActive() as boolean
     status = m.player.status

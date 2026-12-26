@@ -150,6 +150,17 @@ namespace books
     ' What you can do with a book, given its saved progress (invalid if none).
     ' words holds the translated texts. Each choice is { title, resumeAt } to play, or
     ' { title, mark: true } to flip finished / not finished.
+    ' The saved progress, or, when the player has this book loaded and the server has not yet
+    ' recorded that it is started, progress at the player's place.
+    function withLive(saved as dynamic, live as dynamic, itemId as string) as dynamic
+        if live = invalid or live.itemId = invalid or live.itemId <> itemId then return saved
+        if saved <> invalid and saved.isFinished = true then return saved
+        if saved <> invalid and saved.currentTime <> invalid and saved.currentTime >= 1 then return saved
+        time = 1.0
+        if live.time <> invalid and live.time > 1 then time = live.time
+        return { "currentTime": time, "isFinished": false, "duration": 0 }
+    end function
+
     function actionChoices(saved as dynamic, words as object, item = invalid as dynamic) as object
         choices = []
         finished = saved <> invalid and saved.isFinished = true

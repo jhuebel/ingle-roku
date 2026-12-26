@@ -268,6 +268,17 @@ namespace tests
             m.assertTrue(done[1].doesExist("notStarted"))
         end function
 
+        @it("treats the book the player has loaded as started before the server says so")
+        function _()
+            live = { "itemId": "b1", "time": 42 }
+            m.assertEqual(books.withLive(invalid, live, "b1").currentTime, 42)
+            m.assertEqual(books.withLive({ "currentTime": 0, "isFinished": false }, { "itemId": "b1", "time": 0 }, "b1").currentTime, 1.0)
+            m.assertInvalid(books.withLive(invalid, live, "other"))
+            m.assertInvalid(books.withLive(invalid, {}, "b1"))
+            m.assertEqual(books.withLive({ "currentTime": 600, "isFinished": false }, live, "b1").currentTime, 600)
+            m.assertTrue(books.withLive({ "currentTime": 600, "isFinished": true }, live, "b1").isFinished)
+        end function
+
         @it("offers going to a book's series and authors")
         function _()
             words = { "play": "Play", "resume": "Resume", "startOver": "Start over", "playAgain": "Again", "markFinished": "Mark", "addContinue": "Add", "markNotStarted": "Reset", "goSeries": "Go to series", "goAuthor": "Go to author" }

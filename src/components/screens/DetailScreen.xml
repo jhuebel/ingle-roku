@@ -4,6 +4,8 @@
     <field id="api" type="node" />
     <field id="params" type="assocarray" onChange="onParams" />
     <field id="navigate" type="assocarray" alwaysNotify="true" />
+    <!-- the book the player has loaded: its itemId and time, or empty -->
+    <field id="live" type="assocarray" />
     <field id="closed" type="boolean" alwaysNotify="true" />
     <function name="refresh" />
   </interface>

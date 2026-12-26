@@ -60,7 +60,7 @@ sub onItem(event as object)
     m.facts.text = facts
     m.description.text = books.plainText(books.metadataText(item, "description"))
 
-    saved = item.userMediaProgress
+    saved = books.withLive(item.userMediaProgress, m.top.live, item.id)
     words = bookWords()
     m.progress.text = books.progressLine(saved, duration, words)
     m.choices = books.actionChoices(saved, words, item)
