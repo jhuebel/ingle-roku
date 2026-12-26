@@ -155,12 +155,12 @@ namespace books
         finished = saved <> invalid and saved.isFinished = true
         started = saved <> invalid and saved.currentTime <> invalid and saved.currentTime >= 1
         if finished
-            choices.push({ "title": words.playAgain, "resumeAt": 0 })
+            choices.push({ "title": words.playAgain, "resumeAt": 0, "icon": "play" })
         else if started
-            choices.push({ "title": words.resume, "resumeAt": -1 })
-            choices.push({ "title": words.startOver, "resumeAt": 0 })
+            choices.push({ "title": words.resume, "resumeAt": -1, "icon": "play" })
+            choices.push({ "title": words.startOver, "resumeAt": 0, "icon": "restart" })
         else
-            choices.push({ "title": words.play, "resumeAt": -1 })
+            choices.push({ "title": words.play, "resumeAt": -1, "icon": "play" })
         end if
         ' going to the series and authors: { title, go } where go is a navigation target
         if item <> invalid and item.libraryId <> invalid
@@ -174,12 +174,12 @@ namespace books
             end for
         end if
         if finished
-            choices.push({ "title": words.markNotFinished, "mark": true, "icon": "restart" })
+            choices.push({ "title": words.markNotFinished, "mark": true, "icon": "check", "done": true })
         else
-            choices.push({ "title": words.markFinished, "mark": true, "icon": "check" })
+            choices.push({ "title": words.markFinished, "mark": true, "icon": "check", "done": false })
         end if
         ' a book part way through can also be put back to not started
-        if started and not finished then choices.push({ "title": words.markNotStarted, "notStarted": true, "icon": "restart" })
+        if started and not finished then choices.push({ "title": words.markNotStarted, "notStarted": true })
         return choices
     end function
 

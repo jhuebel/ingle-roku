@@ -10,8 +10,9 @@ sub init()
     m.cover.setCertificatesFile("common:/certs/ca-bundle.crt")
     m.top.observeField("focusedChild", "onFocus")
     m.choices = []
+    m.shown = []
     m.buttons = []
-    m.primary = 0
+    m.keepOnMark = false
     m.index = 0
     m.title_ = ""
 end sub
@@ -66,69 +67,74 @@ sub onItem(event as object)
     m.title_ = books.metadataText(item, "title")
 
     m.actions.removeChildrenIndex(m.actions.getChildCount(), 0)
+    ' every action is a round icon button; the focused one is named underneath. (Marking a book
+    ' not started is in the * options menu.)
+    m.shown = []
     m.buttons = []
-    ' the plays are pills stacked under the cover; the rest (series, authors, marking the book)
-    ' are a row of round icon buttons, with the focused one named underneath
-    y = 0
-    m.primary = 0
-    for each choice in m.choices
-        if not choice.doesExist("icon") then m.primary = m.primary + 1
-    end for
     x = 0
-    iconY = m.primary * 76 + 8
     for each choice in m.choices
         if choice.doesExist("icon")
+            m.shown.push(choice)
             button = m.actions.createChild("Group")
-            button.translation = [x, iconY]
+            button.translation = [x, 0]
             disc = button.createChild("Poster")
             disc.uri = "pkg:/images/nav/nav_disc.png"
-            disc.width = 72
-            disc.height = 72
+            disc.width = 88
+            disc.height = 88
             glyph = button.createChild("Poster")
             glyph.uri = "pkg:/images/nav/nav_" + choice.icon + ".png"
-            glyph.translation = [16, 16]
-            glyph.width = 40
-            glyph.height = 40
-            accent = button.createChild("Poster")
-            accent.uri = "pkg:/images/nav/nav_" + choice.icon + "_acc.png"
-            accent.translation = [16, 16]
-            accent.width = 40
-            accent.height = 40
-            m.buttons.push({ "disc": disc, "glyph": glyph, "accent": accent })
-            x = x + 88
-        else
-            pill = m.actions.createChild("PillButton")
-            pill.minWidth = 560
-            pill.text = choice.title
-            pill.translation = [0, y]
-            m.buttons.push(pill)
-            y = y + 76
+            glyph.translation = [20, 20]
+            glyph.width = 48
+            glyph.height = 48
+            entry = { "disc": disc, "glyph": glyph, "accent": invalid }
+            if choice.icon = "series" or choice.icon = "authors" or choice.icon = "restart"
+                accent = button.createChild("Poster")
+                accent.uri = "pkg:/images/nav/nav_" + choice.icon + "_acc.png"
+                accent.translation = [20, 20]
+                accent.width = 48
+                accent.height = 48
+                entry.accent = accent
+            end if
+            m.buttons.push(entry)
+            x = x + 108
         end if
     end for
-    m.caption.translation = [180, 556 + iconY + 84]
-    if m.index >= m.choices.count() then m.index = 0
+    ' centred under the cover
+    m.actions.translation = [120 + Int((680 - (x - 20)) / 2), 800]
+    ' after marking the book, focus stays on the tick when the screen reloads
+    if m.keepOnMark
+        m.keepOnMark = false
+        for i = 0 to m.shown.count() - 1
+            if m.shown[i].doesExist("mark") then m.index = i
+        end for
+    end if
+    if m.index >= m.shown.count() then m.index = 0
     paint()
 end sub
 
 sub paint()
     m.caption.text = ""
     for i = 0 to m.buttons.count() - 1
-        lit = i = m.index
         button = m.buttons[i]
-        if i < m.primary
-            button.lit = lit
+        choice = m.shown[i]
+        lit = i = m.index
+        if lit
+            discColor = "0xFFFFFFFF"
+            mainColor = "0x0B1321FF"
+            accentColor = "0x0B1321FF"
+            m.caption.text = choice.title
         else
-            if lit
-                button.disc.blendColor = "0xFFFFFFFF"
-                button.glyph.blendColor = "0x0B1321FF"
-                button.accent.blendColor = "0x0B1321FF"
-                m.caption.text = m.choices[i].title
-            else
-                button.disc.blendColor = "0x2B4368FF"
-                button.glyph.blendColor = "0xFFFFFFFF"
-                button.accent.blendColor = "0xD6AE5CFF"
-            end if
+            discColor = "0x2B4368FF"
+            mainColor = "0xFFFFFFFF"
+            accentColor = "0xD6AE5CFF"
         end if
+        ' the tick is green once the book is finished, white otherwise
+        if choice.icon = "check" and choice.done
+            if lit then mainColor = "0x1E9E55FF" else mainColor = "0x5CD68AFF"
+        end if
+        button.disc.blendColor = discColor
+        button.glyph.blendColor = mainColor
+        if button.accent <> invalid then button.accent.blendColor = accentColor
     end for
 end sub
 
@@ -142,6 +148,7 @@ function bookWords() as object
 end function
 
 sub markBook()
+    m.keepOnMark = true
     m.top.navigate = { "screen": "toggleFinished", "itemId": m.top.params.itemId, "title": m.title_ }
 end sub
 
@@ -149,28 +156,16 @@ function onKeyEvent(key as string, press as boolean) as boolean
     if not press then return false
     if key = "back"
         m.top.closed = true
-    else if key = "up" and m.index > 0
-        ' from the icon row Up goes to the last pill
-        if m.index >= m.primary then m.index = m.primary - 1 else m.index = m.index - 1
-        paint()
-    else if key = "down" and m.index < m.primary - 1
-        m.index = m.index + 1
-        paint()
-    else if key = "down" and m.index = m.primary - 1 and m.choices.count() > m.primary
-        m.index = m.primary
-        paint()
-    else if key = "left" and m.index > m.primary
+    else if key = "left" and m.index > 0
         m.index = m.index - 1
         paint()
-    else if key = "right" and m.index >= m.primary and m.index < m.choices.count() - 1
+    else if key = "right" and m.index < m.shown.count() - 1
         m.index = m.index + 1
         paint()
-    else if key = "OK" and m.choices.count() > 0
-        choice = m.choices[m.index]
+    else if key = "OK" and m.shown.count() > 0
+        choice = m.shown[m.index]
         if choice.doesExist("mark")
             markBook()
-        else if choice.doesExist("notStarted")
-            m.top.navigate = { "screen": "markNotStarted", "itemId": m.top.params.itemId, "title": m.title_ }
         else if choice.doesExist("go")
             m.top.navigate = choice.go
         else
