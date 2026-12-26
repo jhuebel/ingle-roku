@@ -1,6 +1,6 @@
 # Ingle 2.0.0
 
-Release notes for the GitHub release and the Roku Channel Store. The SHA-256 of the package is added to the GitHub release when it is built.
+Release notes for the GitHub release and the Roku Channel Store.
 
 ## GitHub release
 
@@ -26,7 +26,7 @@ Homeshelf is now **Ingle** (Ingle Audiobook Player): a new name, a new look and 
 
 Install it the same way as before: sideload `ingle-2.0.0.zip`, and check the checksum below.
 
-SHA-256: (added when the package is built)
+SHA-256: `b2a541fd3dec5054913a4f5977e8b3232011bb0cf2eb000847bf6b732d80877d`
 
 ## Roku Channel Store: what's new
 
