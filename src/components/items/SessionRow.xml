@@ -5,12 +5,12 @@
     <field id="focusPercent" type="float" onChange="onFocusChange" />
   </interface>
   <children>
-    <Rectangle id="back" width="874" height="96" color="0x181824FF" />
-    <Rectangle id="bar" width="8" height="96" color="0xFFD54FFF" visible="false" />
-    <Rectangle id="holder" translation="[32,9]" width="56" height="78" color="0x40404CFF" />
+    <Rectangle id="back" width="874" height="96" color="0x101B2EFF" />
+    <Rectangle id="bar" width="8" height="96" color="0xD6AE5CFF" visible="false" />
+    <Rectangle id="holder" translation="[32,9]" width="56" height="78" color="0x253A5CFF" />
     <Poster id="cover" translation="[32,9]" width="56" height="78" loadDisplayMode="scaleToFit" />
     <Label id="title" translation="[112,12]" width="610" height="40" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
-    <Label id="sub" translation="[112,54]" width="610" height="30" font="font:SmallestSystemFont" color="0xC8C8D0FF" />
-    <Label id="duration" translation="[722,0]" width="124" height="96" horizAlign="right" vertAlign="center" font="font:MediumBoldSystemFont" color="0xFFD54FFF" />
+    <Label id="sub" translation="[112,54]" width="610" height="30" font="font:SmallestSystemFont" color="0xC9D1DEFF" />
+    <Label id="duration" translation="[722,0]" width="124" height="96" horizAlign="right" vertAlign="center" font="font:MediumBoldSystemFont" color="0xD6AE5CFF" />
   </children>
 </component>

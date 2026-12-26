@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Draw Homeshelf's own artwork with Pillow: book avatars, and app icon ideas.
+"""Draw Ingle's own artwork with Pillow: book avatars, and app icon ideas.
    python3 tools/make_avatars.py avatars   -> src/images/avatars/avatar_01..12.png
    python3 tools/make_avatars.py icons     -> docs/icon-ideas/icon_a..f.png
-   python3 tools/make_avatars.py appicon   -> src/images/icon_focus_*.png and splash_*.png (design A)
+   (the app icon, splash and panels are drawn by tools/make_brand.py)
 Pillow is only needed to redraw the art; the Roku app just ships the PNGs."""
 import math, sys
 from pathlib import Path
@@ -502,54 +502,10 @@ def make_icons():
     print("wrote 6 icon ideas")
 
 
-# ---------------------------------------------------------------- app icon and splash (design A)
-def make_appicon():
-    from PIL import ImageFont
-    images = ROOT / "src" / "images"
-    icon = icon_a(lift=34).resize((W, H), Image.LANCZOS)
-    # the app's name under the shelf, so the tile says what it is
-    draw = ImageDraw.Draw(icon)
-    name_font = ImageFont.load_default(size=62)
-    name_width = draw.textlength("Homeshelf", font=name_font)
-    draw.text(((W - name_width) / 2, 318), "Homeshelf", fill=CREAM, font=name_font)
-    icon.save(images / "icon_focus_fhd.png")
-    # the README shows this copy; GitHub caches README pictures by address, so if the icon
-    # changes, give the copy a new file name and update the README to match
-    icon.save(ROOT / "docs" / "homeshelf-icon.png")
-    icon.resize((290, 218), Image.LANCZOS).save(images / "icon_focus_hd.png")
-    # the SD tile is wider than tall: put the icon on a matching dark panel
-    sd = Image.new("RGB", (246, 140), (14, 14, 18))
-    small = icon.resize((187, 140), Image.LANCZOS)
-    sd.paste(small, ((246 - 187) // 2, 0))
-    sd.save(images / "icon_focus_sd.png")
-
-    splash = canvas(1920, 1080, (16, 16, 22), (14, 14, 18))
-    glow(splash, (43, 92, 143), corner=(1.0, 0.0), strength=0.75, reach=1.0)
-    p = Pen(splash)
-    scale = 1.0
-    books = [(GOLD, 52, 150), (BLUE, 42, 190), (CREAM, 58, 125), (GOLD, 46, 170), (BLUE, 54, 205), (ROSE, 42, 140)]
-    total = sum(b[1] for b in books) + 8 * (len(books) - 1)
-    x, base = (1920 - total * 1.6) / 2, 560
-    for colour, w, h in books:
-        p.rect(x, base - h * 1.6, w * 1.6, h * 1.6, colour, 11)
-        p.rect(x + 12, base - h * 1.6 + 34, w * 1.6 - 24, 11, INK, 5)
-        x += (w + 8) * 1.6
-    p.rect((1920 - total * 1.6) / 2 - 40, base - 2, total * 1.6 + 80, 18, CREAM, 9)
-    small = splash.resize((1920, 1080), Image.LANCZOS)
-    draw = ImageDraw.Draw(small)
-    font = ImageFont.load_default(size=96)
-    text = "Homeshelf"
-    width = draw.textlength(text, font=font)
-    draw.text(((1920 - width) / 2, 640), text, fill=CREAM, font=font)
-    small.save(images / "splash_fhd.png")
-    small.resize((1280, 720), Image.LANCZOS).save(images / "splash_hd.png")
-    print("wrote the app icon (3 sizes) and the splash screen (2 sizes)")
-
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else ""
     (ROOT / "docs" / "icon-ideas").mkdir(parents=True, exist_ok=True)
     if what == "avatars": make_avatars()
     elif what == "icons": make_icons()
-    elif what == "appicon": make_appicon()
     else: sys.exit(__doc__)

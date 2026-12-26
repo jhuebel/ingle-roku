@@ -32,9 +32,10 @@ end namespace
 ' Settings that belong to the Roku and are shared by everyone who uses it.
 namespace device
 
-    ' How long without a button press before the screensaver may start, in minutes. 0 is off.
+    ' screensaverMinutes: how long without a button press before the screensaver may start, in
+    ' minutes (0 is off). screensaverStyle: 0 is Afterglow, 1 is Mirrie Dancers.
     function defaults() as object
-        return { "screensaverMinutes": 5 }
+        return { "screensaverMinutes": 5, "screensaverStyle": 1 }
     end function
 
     function choices() as object
@@ -44,6 +45,7 @@ namespace device
     function isValid(key as string, value as dynamic) as boolean
         kind = type(value)
         if kind <> "Integer" and kind <> "roInt" and kind <> "roInteger" then return false
+        if key = "screensaverStyle" then return value = 0 or value = 1
         if key <> "screensaverMinutes" then return false
         for each choice in device.choices()
             if choice = value then return true
@@ -59,6 +61,11 @@ namespace device
             if stored[key] <> invalid and device.isValid(key, stored[key]) then result[key] = stored[key]
         end for
         return result
+    end function
+
+    function styleText(style as integer) as string
+        if style = 0 then return tr("Afterglow")
+        return tr("Mirrie Dancers")
     end function
 
     ' "Off", "1 minute", "5 minutes".

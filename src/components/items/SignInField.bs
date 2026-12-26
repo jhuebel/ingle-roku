@@ -16,7 +16,7 @@ sub onContent()
     m.action.text = content.title
     m.label.text = content.title
     m.value.text = content.description
-    if content.isEmpty then m.value.color = "0x606070FF" else m.value.color = "0xFFFFFFFF"
+    if content.isEmpty then m.value.color = "0x5B6B82FF" else m.value.color = "0xFFFFFFFF"
     onFocusChange()
 end sub
 
@@ -24,8 +24,8 @@ sub onFocusChange()
     focused = m.top.focusPercent > 0.5
     m.bar.visible = focused and not m.isButton
     if m.isButton
-        if focused then m.back.color = "0xFFD54FFF" else m.back.color = "0xB8963CFF"
+        if focused then m.back.color = "0xD6AE5CFF" else m.back.color = "0xB6944AFF"
     else
-        if focused then m.back.color = "0x20202EFF" else m.back.color = "0x181824FF"
+        if focused then m.back.color = "0x17263EFF" else m.back.color = "0x101B2EFF"
     end if
 end sub

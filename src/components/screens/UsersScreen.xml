@@ -18,7 +18,7 @@
     <function name="highlight" />
   </interface>
   <children>
-    <Rectangle width="1920" height="1080" color="0x101014FF" />
+    <Rectangle width="1920" height="1080" color="0x0B1321FF" />
     <BrandPanel />
     <Label id="heading" translation="[926,120]" width="874" font="font:LargeBoldSystemFont" />
     <MarkupList
@@ -31,7 +31,7 @@
       vertFocusAnimationStyle="floatingFocus"
       wrap="false"
       drawFocusFeedback="false" />
-    <Label id="status" translation="[926,960]" width="874" wrap="true" maxLines="2" font="font:SmallSystemFont" color="0xC8C8D0FF" />
+    <Label id="status" translation="[926,960]" width="874" wrap="true" maxLines="2" font="font:SmallSystemFont" color="0xC9D1DEFF" />
     <SignInForm id="form" translation="[926,0]" visible="false" cancellable="true" />
   </children>
 </component>

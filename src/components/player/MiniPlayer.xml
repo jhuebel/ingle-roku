@@ -2,21 +2,26 @@
 <component name="MiniPlayer" extends="Group">
   <interface>
     <field id="player" type="node" onChange="onPlayer" />
-    <field id="highlighted" type="boolean" onChange="paintFocus" />
+    <!-- 0: not focused, 1: the bar (OK opens the player), 2: the round play/pause button -->
+    <field id="focusPart" type="integer" value="0" onChange="paintFocus" />
+    <!-- how wide the bar is: the screen, less the icon rail when there is one -->
+    <field id="span" type="integer" value="1920" onChange="placeParts" />
+    <!-- where the contents start: televisions crop the edges, so the contents keep clear of them -->
+    <field id="lead" type="integer" value="48" onChange="placeParts" />
   </interface>
   <children>
-    <Rectangle id="edge" width="580" height="150" color="0x606070FF" />
-    <Rectangle id="background" translation="[3,3]" width="574" height="144" color="0x181824FF" />
-    <Poster id="cover" translation="[16,20]" width="104" height="110" loadDisplayMode="scaleToFit" />
-    <!-- the title scrolls when it is longer than the panel is wide -->
-    <ScrollingLabel id="title" translation="[136,8]" maxWidth="428" font="font:SmallBoldSystemFont" scrollSpeed="45" repeatCount="-1" />
-    <Label id="detail" translation="[136,50]" width="428" height="26" />
-    <Rectangle translation="[136,86]" width="428" height="8" color="0x606070FF" />
-    <Rectangle id="bar" translation="[136,86]" width="0" height="8" color="0xFFFFFFFF" />
-    <Poster id="playIcon" uri="pkg:/images/hint_playpause.png" translation="[136,104]" width="36" height="26" />
-    <Label id="playText" translation="[182,102]" width="120" height="30" vertAlign="center" font="font:SmallestSystemFont" color="0xC8C8D0FF" />
-    <Poster id="openIcon" uri="pkg:/images/hint_replay.png" translation="[312,103]" width="28" height="28" />
-    <Label id="openText" translation="[350,102]" width="214" height="30" vertAlign="center" font="font:SmallestSystemFont" color="0xC8C8D0FF" />
-    <Label id="focusHint" translation="[136,102]" width="428" height="30" vertAlign="center" font="font:SmallestSystemFont" color="0xE8E8F0FF" visible="false" />
+    <Rectangle id="background" width="1920" height="108" color="0x1C1C26FF" />
+    <Rectangle id="edge" width="1920" height="2" color="0x3A3A4AFF" />
+    <Group id="body" translation="[0,8]">
+      <Rectangle id="barFocus" translation="[48,0]" width="1700" height="68" color="0xD6AE5CFF" visible="false" />
+      <Poster id="cover" translation="[58,4]" width="60" height="60" loadDisplayMode="scaleToFit" />
+      <!-- the title scrolls when it is longer than the room it has -->
+      <ScrollingLabel id="title" translation="[134,2]" maxWidth="900" font="font:SmallBoldSystemFont" scrollSpeed="45" repeatCount="-1" />
+      <Label id="detail" translation="[134,36]" width="900" height="26" font="font:SmallestSystemFont" />
+      <Label id="time" translation="[1300,0]" width="290" height="64" horizAlign="right" vertAlign="center" font="font:SmallestSystemFont" />
+      <Rectangle id="bar" translation="[48,64]" width="0" height="4" color="0xD6AE5CFF" />
+      <Poster id="disc" uri="pkg:/images/nav/nav_disc.png" translation="[1800,2]" width="64" height="64" />
+      <Poster id="glyph" uri="pkg:/images/nav/nav_pause.png" translation="[1816,18]" width="32" height="32" />
+    </Group>
   </children>
 </component>

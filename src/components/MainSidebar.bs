@@ -8,17 +8,38 @@ function canOpenSidebar() as boolean
     return screen.subtype() = "HomeScreen" or screen.subtype() = "LibraryScreen"
 end function
 
-sub openSidebar()
+' What the sidebar lists for the screen on top, or invalid when it has no sidebar.
+function sidebarSections() as object
     screen = topScreen()
     current = "home"
     if screen.subtype() = "LibraryScreen" then current = screen.params.kind
     if current = "books" and screen.params.filter = invalid then current = "all"
 
-    sections = menu.sections(m.home.libraries, m.home.libraryId, current, m.account.username)
+    return menu.sections(m.home.libraries, m.home.libraryId, current, m.account.username, playerActive())
+end function
 
-    m.sidebar.sections = sections
+sub openSidebar()
+    m.sidebar.sections = sidebarSections()
+    m.sidebar.collapsed = false
     m.sidebar.visible = true
     m.sidebar.setFocus(true)
+end sub
+
+' The slim icon rail shows on the screens the sidebar opens from.
+sub updateRail()
+    screen = topScreen()
+    show = screen <> invalid and m.account <> invalid
+    if show then show = screen.subtype() = "HomeScreen" or screen.subtype() = "LibraryScreen"
+    ' the screen steps right of the rail so nothing touches it
+    if show then screen.translation = [44, 0]
+    if show and (m.sidebar.collapsed or not m.sidebar.visible)
+        m.sidebar.sections = sidebarSections()
+        m.sidebar.collapsed = true
+        m.sidebar.visible = true
+    else if not show
+        m.sidebar.visible = false
+        m.sidebar.collapsed = true
+    end if
 end sub
 
 '' The Library row opens a short list of the libraries, the current one marked.
@@ -49,8 +70,14 @@ sub onLibraryPicked(event as object)
     m.home.callFunc("selectLibrary", chosen.id)
 end sub
 
+' the libraries arrive after the screen does; the rail lists them once they have
+sub onHomeLibraries()
+    updateRail()
+end sub
+
 sub closeSidebar()
-    m.sidebar.visible = false
+    m.sidebar.collapsed = true
+    updateRail()
     screen = topScreen()
     if screen <> invalid then screen.setFocus(true)
 end sub
@@ -79,6 +106,10 @@ sub onSidebarChosen(event as object)
     end if
     if action = "pickLibrary"
         showLibraryPicker()
+        return
+    end if
+    if action = "playing"
+        openPlayer()
         return
     end if
 

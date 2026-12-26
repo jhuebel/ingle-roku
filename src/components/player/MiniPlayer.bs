@@ -1,19 +1,19 @@
-' Small panel on the browsing screens while a book is loaded (MainScene decides where it goes).
+' The bar along the bottom of the browsing screens while a book is loaded: cover, title, where
+' it is up to, and a round play/pause button. MainScene reaches it with Down, puts it where it
+' fits, and opens the player when OK is pressed on the bar.
 import "pkg:/source/lib/Playback.bs"
 
 sub init()
-    for each id in ["edge", "background", "cover", "title", "detail", "bar", "playIcon", "playText", "openIcon", "openText", "focusHint"]
+    for each id in ["background", "edge", "body", "barFocus", "cover", "title", "detail", "time", "bar", "disc", "glyph"]
         m[id] = m.top.findNode(id)
     end for
-    ' the time is small so the title has the room
-    small = CreateObject("roSGNode", "Font")
-    small.uri = "font:SystemFontFile"
-    small.size = 20
-    m.detail.font = small
-    m.detail.color = "0xC8C8D0FF"
     m.cover.setCertificatesFile("common:/certs/ca-bundle.crt")
     m.paused = false
     m.wired = false
+    m.chapters = []
+    m.fraction = 0
+    m.focusW = 1500
+    placeParts()
     paintFocus()
 end sub
 
@@ -26,36 +26,69 @@ sub onPlayer()
     m.top.player.observeFieldScoped("status", "onStatus")
 end sub
 
+' Everything is placed from the width and the lead: the bar ends where the screen does, and
+' the contents keep clear of the edges a television may crop.
+sub placeParts()
+    w = m.top.span
+    lead = m.top.lead
+    right = 48
+    m.focusW = w - lead - right - 80
+    m.background.width = w
+    m.edge.width = w
+    m.barFocus.translation = [lead, 0]
+    m.barFocus.width = m.focusW
+    m.cover.translation = [lead + 10, 4]
+    m.title.translation = [lead + 86, 2]
+    m.detail.translation = [lead + 86, 36]
+    m.title.maxWidth = m.focusW - 86 - 320
+    m.detail.width = m.focusW - 86 - 320
+    m.time.translation = [lead + m.focusW - 300, 0]
+    m.bar.translation = [lead, 64]
+    m.disc.translation = [w - right - 64, 2]
+    m.glyph.translation = [w - right - 48, 18]
+    paintBar()
+end sub
+
 sub onBook()
     book = m.top.player.book
     if book.title = invalid
         m.title.text = ""
         m.cover.uri = ""
+        m.chapters = []
         return
     end if
     m.title.text = book.title
     m.cover.uri = book.coverUrl
+    m.chapters = book.chapters
+    if m.chapters = invalid then m.chapters = []
 end sub
 
 sub onStatus()
     status = m.top.player.status
-    fraction = 0
-    if status.duration > 0 then fraction = status.time / status.duration
-    if fraction > 1 then fraction = 1
-    m.bar.width = Int(428 * fraction)
+    m.fraction = 0
+    if status.duration > 0 then m.fraction = status.time / status.duration
+    if m.fraction > 1 then m.fraction = 1
+    paintBar()
 
-    text = playback.formatTime(status.time) + " / " + playback.formatTime(status.duration)
+    m.time.text = playback.formatTime(status.time) + " / " + playback.formatTime(status.duration)
+    chapter = ""
+    index = playback.chapterIndex(m.chapters, status.time)
+    if index >= 0 and status.time <= m.chapters[index]["end"] + 1 then chapter = m.chapters[index].title
+    if chapter = invalid then chapter = ""
+    text = chapter
     if status.state = "paused"
-        text = tr("Paused") + "   -   " + text
+        text = tr("Paused") + "   -   " + chapter
     else if status.state = "loading" and status.preparing = true
-        text = tr("Preparing...") + "   -   " + text
+        text = tr("Preparing...")
     else if status.state = "loading"
-        text = tr("Loading...") + "   -   " + text
+        text = tr("Loading...")
     else if status.state = "finished"
         text = tr("Finished")
     else if status.state = "error"
         text = tr("Playback stopped by an error.")
     end if
+    ' a paused book without chapters would end on the dash
+    if text.right(7) = "   -   " then text = text.left(text.len() - 7)
     m.detail.text = text
     if (status.state = "paused") <> m.paused
         m.paused = status.state = "paused"
@@ -63,20 +96,36 @@ sub onStatus()
     end if
 end sub
 
+' the line along the foot of the bar: how far through the book
+sub paintBar()
+    m.bar.width = Int(m.focusW * m.fraction)
+end sub
+
 sub paintFocus()
-    ' the remote's own symbols stand for its buttons: play/pause, and the circular arrow
-    for each node in [m.playIcon, m.playText, m.openIcon, m.openText]
-        node.visible = not m.top.highlighted
-    end for
-    m.focusHint.visible = m.top.highlighted
-    if m.top.highlighted
-        m.edge.color = "0xFFD54FFF"
-        m.background.color = "0x34344AFF"
-        m.focusHint.text = tr("OK: open player") + "     " + tr("Down: back")
+    onBar = m.top.focusPart = 1
+    onButton = m.top.focusPart = 2
+    m.barFocus.visible = onBar
+    dark = "0x0B1321FF"
+    light = "0xE6EBF3FF"
+    muted = "0xC9D1DEFF"
+    if onBar
+        m.title.color = dark
+        m.detail.color = dark
+        m.time.color = dark
+        m.bar.color = dark
     else
-        m.edge.color = "0x606070FF"
-        m.background.color = "0x181824FF"
-        if m.paused then m.playText.text = tr("Resume") else m.playText.text = tr("Pause")
-        m.openText.text = tr("Replay 10 s")
+        m.title.color = light
+        m.detail.color = muted
+        m.time.color = muted
+        m.bar.color = "0xD6AE5CFF"
     end if
+    ' the button: a gold disc when it has focus, a quiet one otherwise
+    if onButton
+        m.disc.blendColor = "0xD6AE5CFF"
+        m.glyph.blendColor = dark
+    else
+        m.disc.blendColor = "0x34344AFF"
+        m.glyph.blendColor = light
+    end if
+    if m.paused then m.glyph.uri = "pkg:/images/nav/nav_play.png" else m.glyph.uri = "pkg:/images/nav/nav_pause.png"
 end sub
