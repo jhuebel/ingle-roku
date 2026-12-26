@@ -30,4 +30,25 @@ SHA-256: (added when the package is built)
 
 ## Roku Channel Store: what's new
 
-Homeshelf is now Ingle. New look, a slim sidebar, a mini player along the bottom, redesigned book details with icon buttons, and a new Mirrie Dancers screensaver. Your saved users and settings carry over.
+Plain text, for the dashboard (no Markdown). 1086 characters.
+
+---
+Homeshelf is now Ingle. Ingle is the Scots word for a fireside, a cosy place to sit and listen. Your saved users, PINs and settings carry over, so nobody has to sign in again.
+
+What's new:
+
+A new name, logo and colours.
+
+A slim icon sidebar. Press Left to open the full menu.
+
+A mini player along the bottom of the screen while a book plays. Press Down to reach it, then OK to open the player, or Right and OK to play and pause. Now playing is also in the sidebar.
+
+Redesigned book details: a bigger cover and a row of round buttons for play or resume, start from the beginning, go to the series or author, mark finished (the tick turns green) and add to Continue Listening.
+
+Ingle now asks before it marks a book finished or starts it over, because both replace your place in the book.
+
+Mirrie Dancers, a new screensaver: a slow aurora on a black screen with your book drifting through it. Choose it or Afterglow in Settings.
+
+Settings fits above the mini player, and the list for this Roku no longer scrolls away.
+
+Ingle is an unofficial app and is not affiliated with Audiobookshelf.
