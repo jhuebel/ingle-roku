@@ -463,9 +463,31 @@ sub onBookOption(event as object)
         addToContinue(m.optionTarget)
     else if choice.doesExist("go")
         navigate(choice.go)
+    else if choice.icon = "restart"
+        askStartOver({ "itemId": m.optionTarget.itemId, "resumeAt": 0 })
     else
         navigate({ "screen": "play", "itemId": m.optionTarget.itemId, "resumeAt": choice.resumeAt })
     end if
+end sub
+
+' Starting a book over replaces the place you had in it, so ask first.
+sub askStartOver(target as object)
+    m.pendingStart = { "screen": "play", "itemId": target.itemId, "resumeAt": 0 }
+    dialog = CreateObject("roSGNode", "StandardMessageDialog")
+    dialog.title = tr("Start from the beginning?")
+    dialog.message = [tr("Your place in the book will not be kept.")]
+    dialog.buttons = [tr("Cancel"), tr("Start from the beginning")]
+    dialog.observeField("buttonSelected", "onStartOverChoice")
+    m.top.dialog = dialog
+end sub
+
+sub onStartOverChoice(event as object)
+    dialog = event.getRoSGNode()
+    confirmed = dialog.buttonSelected = 1
+    dialog.close = true
+    pending = m.pendingStart
+    m.pendingStart = invalid
+    if confirmed and pending <> invalid then navigate(pending)
 end sub
 
 ' Marking a book finished loses where you were in it, so ask first. Marking it not finished
@@ -625,6 +647,8 @@ sub navigate(target as object)
         giveLive(screen)
         screen.params = target
         screen.setFocus(true)
+    else if target.screen = "startOver"
+        askStartOver(target)
     else if target.screen = "play"
         status = m.player.status
         ' resuming the book that is already loaded must not restart it
