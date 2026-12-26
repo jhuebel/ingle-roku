@@ -1,6 +1,6 @@
 # Ingle privacy policy
 
-*Ingle Audiobook Player was called Homeshelf until version 1.6.0. Nothing about how it handles your data changed with the name.*
+*Ingle Audiobook Player was called Homeshelf until version 2.0.0. Nothing about how it handles your data changed with the name.*
 
 _Last updated: December 2026_
 

@@ -1,6 +1,6 @@
 # Ingle terms of use
 
-*Ingle Audiobook Player was called Homeshelf until version 1.6.0.*
+*Ingle Audiobook Player was called Homeshelf until version 2.0.0.*
 
 _Last updated: December 2026_
 
