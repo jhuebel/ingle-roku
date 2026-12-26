@@ -636,7 +636,7 @@ sub showClock(screen as dynamic)
     if screen <> invalid
         kind = screen.subtype()
         if (kind = "HomeScreen" or kind = "LibraryScreen") and m.account <> invalid
-            left = 120
+            left = 76
             m.mini.lead = 24
         end if
     end if

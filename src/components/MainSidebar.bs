@@ -31,7 +31,7 @@ sub updateRail()
     show = screen <> invalid and m.account <> invalid
     if show then show = screen.subtype() = "HomeScreen" or screen.subtype() = "LibraryScreen"
     ' the screen steps right of the rail so nothing touches it
-    if show then screen.translation = [60, 0]
+    if show then screen.translation = [44, 0]
     if show and (m.sidebar.collapsed or not m.sidebar.visible)
         m.sidebar.sections = sidebarSections()
         m.sidebar.collapsed = true
