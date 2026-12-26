@@ -6,8 +6,9 @@ namespace menu
     '   marked with an arrow because choosing it opens a list of the others.
     ' - Browse: the places to go in the current library.
     ' - The user: their stats and settings, and ways to switch user or sign out.
+    ' - Now playing: first in Browse, while a book is loaded; it opens the player.
     ' current is the browse entry to start on ("home", "all", "series" and so on).
-    function sections(libraries as dynamic, libraryId as string, current as string, username as string) as object
+    function sections(libraries as dynamic, libraryId as string, current as string, username as string, playing = false as boolean) as object
         result = []
         if libraries <> invalid and libraries.count() > 0
             if libraries.count() > 1
@@ -18,6 +19,7 @@ namespace menu
                 result.push({ "title": tr("Library"), "entries": [{ "action": "pickLibrary", "title": name, "current": true, "chevron": true, "icon": "library" }] })
             end if
             entries = []
+            if playing then entries.push({ "action": "playing", "title": tr("Now playing"), "icon": "playing", "current": false })
             for each item in [["home", tr("Home"), "home"], ["all", tr("All books"), "books"], ["series", tr("Series"), "series"], ["authors", tr("Authors"), "authors"], ["collections", tr("Collections"), "collections"], ["search", tr("Search"), "search"]]
                 entries.push({ "action": item[0], "title": item[1], "icon": item[2], "current": item[0] = current })
             end for

@@ -15,7 +15,7 @@ function sidebarSections() as object
     if screen.subtype() = "LibraryScreen" then current = screen.params.kind
     if current = "books" and screen.params.filter = invalid then current = "all"
 
-    return menu.sections(m.home.libraries, m.home.libraryId, current, m.account.username)
+    return menu.sections(m.home.libraries, m.home.libraryId, current, m.account.username, playerActive())
 end function
 
 sub openSidebar()
@@ -31,7 +31,7 @@ sub updateRail()
     show = screen <> invalid and m.account <> invalid
     if show then show = screen.subtype() = "HomeScreen" or screen.subtype() = "LibraryScreen"
     ' the screen steps right of the rail so nothing touches it
-    if show then screen.translation = [44, 0]
+    if show then screen.translation = [60, 0]
     if show and (m.sidebar.collapsed or not m.sidebar.visible)
         m.sidebar.sections = sidebarSections()
         m.sidebar.collapsed = true
@@ -106,6 +106,10 @@ sub onSidebarChosen(event as object)
     end if
     if action = "pickLibrary"
         showLibraryPicker()
+        return
+    end if
+    if action = "playing"
+        openPlayer()
         return
     end if
 

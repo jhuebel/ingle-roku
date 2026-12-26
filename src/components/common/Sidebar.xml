@@ -12,9 +12,9 @@
     <Group id="keys" focusable="true" />
     <Rectangle id="dim" width="1920" height="1080" color="0x00000080" />
     <Rectangle id="panel" width="520" height="1080" color="0x1C1C26FA" />
-    <Label id="version" translation="[28,1010]" width="420" font="font:SmallestSystemFont" color="0x6B7A90FF" />
+    <Label id="version" translation="[68,1000]" width="420" font="font:SmallestSystemFont" color="0x6B7A90FF" />
     <Group id="content">
-      <Poster id="highlight" uri="pkg:/images/nav/nav_pill.png" width="484" height="54" blendColor="0xD6AE5CFF" />
+      <Poster id="highlight" uri="pkg:/images/nav/nav_pill.png" width="540" height="54" blendColor="0xD6AE5CFF" />
       <Group id="labels" />
     </Group>
   </children>

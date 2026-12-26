@@ -25,7 +25,7 @@ sub applyCollapsed()
     m.dim.visible = not collapsed
     m.version.visible = not collapsed
     m.highlight.visible = not collapsed
-    if collapsed then m.panel.width = 76 else m.panel.width = 520
+    if collapsed then m.panel.width = 120 else m.panel.width = 620
     for each node in m.texts
         node.visible = not collapsed
     end for
@@ -55,7 +55,7 @@ sub onSections()
             if entry.doesExist("current") then current = entry.current
             label = m.labels.createChild("Label")
             label.text = entry.title
-            label.width = 350
+            label.width = 400
             label.height = 54
             label.vertAlign = "center"
             label.translation = [80, y]
@@ -83,7 +83,7 @@ sub onSections()
                 arrow.uri = "pkg:/images/nav/nav_chevron.png"
                 arrow.width = 34
                 arrow.height = 34
-                arrow.translation = [450, y + 10]
+                arrow.translation = [500, y + 10]
                 m.texts.push(arrow)
             end if
             m.rows.push({ label: label, y: y, current: current, arrow: arrow, icon: icon, iconAcc: iconAcc })
@@ -128,8 +128,8 @@ sub paint()
     m.highlight.translation = [8, top]
     ' scroll when there is more than a screenful
     shift = 0
-    if top > 960 then shift = 960 - top
-    m.content.translation = [0, shift]
+    if top > 920 then shift = 920 - top
+    m.content.translation = [40, shift]
 end sub
 
 function onKeyEvent(key as string, press as boolean) as boolean

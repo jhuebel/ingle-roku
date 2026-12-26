@@ -610,6 +610,17 @@ namespace tests
             m.assertEqual(actions.join(","), "stats,settings,switch,signout")
         end function
 
+        @it("puts Now playing first in Browse only while a book is loaded")
+        function _()
+            idle = menu.sections([{ "id": "l1", "name": "Books" }], "l1", "home", "Alex")
+            m.assertEqual(idle[0].entries[0].action, "home")
+            busy = menu.sections([{ "id": "l1", "name": "Books" }], "l1", "home", "Alex", true)
+            m.assertEqual(busy[0].entries[0].action, "playing")
+            m.assertEqual(busy[0].entries[0].icon, "playing")
+            m.assertEqual(busy[0].entries.count(), idle[0].entries.count() + 1)
+            m.assertFalse(busy[0].entries[0].current)
+        end function
+
         @it("still lists the user when libraries have not loaded")
         function _()
             result = menu.sections(invalid, "", "home", "Alex")
