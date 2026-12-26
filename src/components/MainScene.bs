@@ -453,7 +453,9 @@ sub onBookOption(event as object)
     if index >= m.optionChoices.count() then return
     choice = m.optionChoices[index]
     if choice.doesExist("mark")
-        toggleFinished(m.optionTarget)
+        target = m.optionTarget
+        target.finished = choice.done
+        askToggleFinished(target)
     else if choice.doesExist("notStarted")
         markNotStarted(m.optionTarget)
     else if choice.doesExist("go")
@@ -461,6 +463,29 @@ sub onBookOption(event as object)
     else
         navigate({ "screen": "play", "itemId": m.optionTarget.itemId, "resumeAt": choice.resumeAt })
     end if
+end sub
+
+' Marking a finished book not finished also puts its position back to the start, so ask first.
+sub askToggleFinished(target as object)
+    if target.finished <> true
+        toggleFinished(target)
+        return
+    end if
+    m.pendingToggle = target
+    dialog = CreateObject("roSGNode", "StandardMessageDialog")
+    dialog.title = tr("Mark as not finished?")
+    dialog.message = [tr("This also puts your listening position back to the start of the book.")]
+    dialog.buttons = [tr("Cancel"), tr("Mark as not finished")]
+    dialog.observeField("buttonSelected", "onToggleChoice")
+    m.top.dialog = dialog
+end sub
+
+sub onToggleChoice(event as object)
+    dialog = event.getRoSGNode()
+    confirmed = dialog.buttonSelected = 1
+    dialog.close = true
+    if confirmed and m.pendingToggle <> invalid then toggleFinished(m.pendingToggle)
+    m.pendingToggle = invalid
 end sub
 
 ' Screens ask for this with navigate: mark a book finished, or not finished if it is already.
@@ -532,7 +557,7 @@ end sub
 
 sub navigate(target as object)
     if target.screen = "toggleFinished"
-        toggleFinished(target)
+        askToggleFinished(target)
         return
     end if
     if target.screen = "bookOptions"

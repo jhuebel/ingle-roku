@@ -149,7 +149,7 @@ end function
 
 sub markBook()
     m.keepOnMark = true
-    m.top.navigate = { "screen": "toggleFinished", "itemId": m.top.params.itemId, "title": m.title_ }
+    m.top.navigate = { "screen": "toggleFinished", "itemId": m.top.params.itemId, "title": m.title_, "finished": m.shown[m.index].done }
 end sub
 
 function onKeyEvent(key as string, press as boolean) as boolean
