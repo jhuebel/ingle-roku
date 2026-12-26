@@ -173,6 +173,8 @@ function onKeyEvent(key as string, press as boolean) as boolean
             m.top.navigate = { "screen": "addContinue", "itemId": m.top.params.itemId, "title": m.title_ }
         else if choice.doesExist("go")
             m.top.navigate = choice.go
+        else if choice.icon = "restart"
+            m.top.navigate = { "screen": "startOver", "itemId": m.top.params.itemId }
         else
             m.top.navigate = { "screen": "play", "itemId": m.top.params.itemId, "resumeAt": choice.resumeAt }
         end if
