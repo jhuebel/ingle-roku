@@ -10,7 +10,7 @@ Homeshelf is now **Ingle** (Ingle Audiobook Player): a new name, a new look and 
 
 ### What's new
 - **New name and look.** Ingle is the Scots word for a fireside. The app has a Black Watch navy and antique gold palette, a gold thistle logo, and themed dialogs.
-- **A sidebar that gets out of the way.** A slim icon rail shows while the menu is closed. Press Left to open the full menu, with Home, Library, Series, Authors, Collections, Search, Stats, Settings, Switch user and Sign out.
+- **A sidebar that gets out of the way.** A slim icon rail shows while the menu is closed. Press Left to open the full menu: the library, Now playing, Home, All books, Series, Authors, Collections, Search, Your stats, Settings, Switch user and Sign out.
 - **A mini player along the bottom.** While a book plays you can browse anywhere and the bar shows the cover, title, chapter and time. Press Down to reach it, OK to open the player, or Right then OK to play and pause. **Now playing** is also the first entry in the sidebar.
 - **Book details, rebuilt.** A larger cover with a row of round icon buttons under it: play or resume, start from the beginning, go to the series, go to the author, a tick, and, for a book you have not started, a plus. The focused button is named underneath.
   - The tick is white until a book is finished, then green. OK on it marks the book finished (after asking), or not started.
