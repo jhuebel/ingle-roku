@@ -62,6 +62,8 @@ If you enjoy Ingle, you can support its development:
 | **Your stats**: streak, the week as books on a shelf, and recent sessions | **Afterglow**: a slow glow in the cover's colours on true black |
 | ![Users](docs/screenshots/users.jpg) | ![Sign in](docs/screenshots/sign-in.jpg) |
 | **Who is listening?** with a picture and optional PIN for each user | **Sign in** (Add user) with the server, user name and password |
+| ![Mini player](docs/screenshots/mini-player.jpg) | |
+| **Mini player**: a bar along the bottom while a book plays; Down reaches it, OK opens the player | |
 | ![Remove user](docs/screenshots/remove-user.jpg) | ![Switch user](docs/screenshots/switch-user.jpg) |
 | **Remove a user** by pressing * on them | **Switch user** while a book plays: it stops and your place is saved |
 

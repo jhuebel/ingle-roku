@@ -27,22 +27,23 @@
       id="list"
       translation="[926,254]"
       itemComponentName="SettingRow"
-      itemSize="[874,104]"
-      itemSpacing="[0,14]"
+      itemSize="[874,92]"
+      itemSpacing="[0,10]"
       numRows="6"
       vertFocusAnimationStyle="floatingFocus"
       wrap="false"
       drawFocusFeedback="false" />
-    <Label id="rokuSection" translation="[926,744]" width="874" font="font:SmallBoldSystemFont" color="0x8C9AB0FF" />
+    <Label id="rokuSection" translation="[926,676]" width="874" font="font:SmallBoldSystemFont" color="0x8C9AB0FF" />
     <MarkupList
       id="deviceList"
-      translation="[926,784]"
+      translation="[926,716]"
       itemComponentName="SettingRow"
       itemSize="[874,92]"
       itemSpacing="[0,10]"
       numRows="2"
+      vertFocusAnimationStyle="floatingFocus"
       wrap="false"
       drawFocusFeedback="false" />
-    <Label id="rokuNote" translation="[926,986]" width="874" height="84" wrap="true" maxLines="2" font="font:SmallestSystemFont" color="0x6B7A90FF" />
+    <Label id="rokuNote" translation="[926,916]" width="874" height="50" wrap="true" maxLines="2" font="font:SmallestSystemFont" color="0x6B7A90FF" />
   </children>
 </component>

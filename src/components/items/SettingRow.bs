@@ -55,7 +55,7 @@ sub drawPreview(layout as string, columns as integer)
         end for
     end if
     ' the picture sits left of the hint; with no picture the hint has the room
-    m.preview.translation = [540, 20]
+    m.preview.translation = [540, 14]
     if layout = "" then
         m.hint.translation = [540, 0]
         m.hint.width = 310

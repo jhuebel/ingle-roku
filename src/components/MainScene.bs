@@ -298,6 +298,7 @@ sub onScreenClosed(event as object)
     screen.visible = true
     screen.setFocus(true)
     refreshSettingsScreen()
+    giveLive(screen)
     screen.callFunc("refresh", invalid)
     updateMini()
 end sub
@@ -415,7 +416,7 @@ end sub
 function bookWords() as object
     return {
         "play": tr("Play"), "resume": tr("Resume"), "startOver": tr("Start from the beginning"), "playAgain": tr("Play again"),
-        "markFinished": tr("Mark as finished"), "markNotFinished": tr("Mark as not finished"), "markNotStarted": tr("Mark as not started"),
+        "markFinished": tr("Mark as finished"), "addContinue": tr("Add to Continue Listening"), "markNotStarted": tr("Mark as not started"),
         "goSeries": tr("Go to series"), "goAuthor": tr("Go to author"),
         "finished": tr("Finished"), "listened": tr("listened"), "left": tr("left")
     }
@@ -453,9 +454,13 @@ sub onBookOption(event as object)
     if index >= m.optionChoices.count() then return
     choice = m.optionChoices[index]
     if choice.doesExist("mark")
-        toggleFinished(m.optionTarget)
+        target = m.optionTarget
+        target.finished = choice.done
+        askToggleFinished(target)
     else if choice.doesExist("notStarted")
         markNotStarted(m.optionTarget)
+    else if choice.doesExist("addContinue")
+        addToContinue(m.optionTarget)
     else if choice.doesExist("go")
         navigate(choice.go)
     else
@@ -463,10 +468,50 @@ sub onBookOption(event as object)
     end if
 end sub
 
+' Marking a book finished loses where you were in it, so ask first. Marking it not finished
+' only puts it back in Continue Listening.
+sub askToggleFinished(target as object)
+    if target.finished = true
+        toggleFinished(target)
+        return
+    end if
+    m.pendingToggle = target
+    dialog = CreateObject("roSGNode", "StandardMessageDialog")
+    dialog.title = tr("Mark as finished?")
+    dialog.message = [tr("Your place in the book will not be kept.")]
+    dialog.buttons = [tr("Cancel"), tr("Mark as finished")]
+    dialog.observeField("buttonSelected", "onToggleChoice")
+    m.top.dialog = dialog
+end sub
+
+sub onToggleChoice(event as object)
+    dialog = event.getRoSGNode()
+    confirmed = dialog.buttonSelected = 1
+    dialog.close = true
+    if confirmed and m.pendingToggle <> invalid then toggleFinished(m.pendingToggle)
+    m.pendingToggle = invalid
+end sub
+
 ' Screens ask for this with navigate: mark a book finished, or not finished if it is already.
 sub toggleFinished(target as object)
     stopIfPlaying(target.itemId)
     sendRequest(m.api, "toggleFinished", { "itemId": target.itemId, "title": target.title }, "onToggled")
+end sub
+
+' Give a book not started a first second of progress, which is what puts it in Continue Listening.
+sub addToContinue(target as object)
+    sendRequest(m.api, "addContinue", { "itemId": target.itemId, "title": target.title }, "onAddedToContinue")
+end sub
+
+sub onAddedToContinue(event as object)
+    response = event.getData()
+    if not response.ok
+        showToast(messages.forError(response.error))
+        return
+    end if
+    showToast(event.getRoSGNode().params.title + ": " + tr("added to Continue Listening"))
+    screen = topScreen()
+    if screen <> invalid then screen.callFunc("refresh", invalid)
 end sub
 
 sub markNotStarted(target as object)
@@ -532,7 +577,7 @@ end sub
 
 sub navigate(target as object)
     if target.screen = "toggleFinished"
-        toggleFinished(target)
+        askToggleFinished(target)
         return
     end if
     if target.screen = "bookOptions"
@@ -541,6 +586,10 @@ sub navigate(target as object)
     end if
     if target.screen = "markNotStarted"
         markNotStarted(target)
+        return
+    end if
+    if target.screen = "addContinue"
+        addToContinue(target)
         return
     end if
     if target.screen = "library"
@@ -573,6 +622,7 @@ sub navigate(target as object)
     else if target.screen = "detail"
         screen = pushScreen("DetailScreen")
         screen.api = m.api
+        giveLive(screen)
         screen.params = target
         screen.setFocus(true)
     else if target.screen = "play"
@@ -586,6 +636,15 @@ sub navigate(target as object)
 end sub
 
 ' ---- playing while browsing
+
+' A book detail screen is told which book is loaded in the player, because the server may not
+' have saved a place for it yet and the screen should show it as started.
+sub giveLive(screen as object)
+    if screen.subtype() <> "DetailScreen" then return
+    live = {}
+    if playerActive() and m.player.status.itemId <> invalid then live = { "itemId": m.player.status.itemId, "time": m.player.status.time }
+    screen.live = live
+end sub
 
 function playerActive() as boolean
     status = m.player.status
@@ -622,9 +681,8 @@ sub updateMini()
 end sub
 
 ' The time shows in the top right of every screen that does not draw its own: the player has
-' one, and the sign-in and user screens have none. It never moves; the mini player goes
-' beside it, or to the lower left on the screens with a panel on the left, where the right
-' side is full.
+' one, and the sign-in and user screens have none. The mini player is a bar along the foot of
+' the screen, right of the icon rail on the screens that have one.
 sub showClock(screen as dynamic)
     visible = screen <> invalid
     if visible
@@ -632,15 +690,21 @@ sub showClock(screen as dynamic)
         visible = kind <> "NowPlayingScreen" and kind <> "SignInScreen" and kind <> "UsersScreen" and kind <> "AvatarScreen"
     end if
     m.clock.visible = visible
-    m.mini.translation = [1060, 30]
+    left = 0
+    m.mini.lead = 48
     if screen <> invalid
         kind = screen.subtype()
-        if kind = "StatsScreen" or kind = "SettingsScreen" then m.mini.translation = [110, 880]
+        if (kind = "HomeScreen" or kind = "LibraryScreen") and m.account <> invalid
+            left = 76
+            m.mini.lead = 24
+        end if
     end if
+    m.mini.translation = [left, 972]
+    m.mini.span = 1920 - left
 end sub
 
 sub leaveMini()
-    m.mini.highlighted = false
+    m.mini.focusPart = 0
     screen = topScreen()
     if screen <> invalid then screen.setFocus(true)
 end sub
@@ -661,15 +725,27 @@ function onKeyEvent(key as string, press as boolean) as boolean
     if m.mini.visible
         if m.miniKeys.hasFocus()
             if key = "OK"
-                m.mini.highlighted = false
-                openPlayer()
+                if m.mini.focusPart = 2
+                    m.player.callFunc("togglePause", invalid)
+                else
+                    m.mini.focusPart = 0
+                    openPlayer()
+                end if
                 return true
-            else if key = "down" or key = "back"
+            else if key = "right"
+                m.mini.focusPart = 2
+                return true
+            else if key = "left"
+                m.mini.focusPart = 1
+                return true
+            else if key = "up" or key = "back"
                 leaveMini()
                 return true
+            else if key = "down"
+                return true
             end if
-        else if key = "up"
-            m.mini.highlighted = true
+        else if key = "down"
+            m.mini.focusPart = 1
             m.miniKeys.setFocus(true)
             return true
         end if

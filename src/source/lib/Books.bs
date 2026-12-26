@@ -150,36 +150,50 @@ namespace books
     ' What you can do with a book, given its saved progress (invalid if none).
     ' words holds the translated texts. Each choice is { title, resumeAt } to play, or
     ' { title, mark: true } to flip finished / not finished.
+    ' The saved progress, or, when the player has this book loaded and the server has not yet
+    ' recorded that it is started, progress at the player's place.
+    function withLive(saved as dynamic, live as dynamic, itemId as string) as dynamic
+        if live = invalid or live.itemId = invalid or live.itemId <> itemId then return saved
+        if saved <> invalid and saved.isFinished = true then return saved
+        if saved <> invalid and saved.currentTime <> invalid and saved.currentTime >= 1 then return saved
+        time = 1.0
+        if live.time <> invalid and live.time > 1 then time = live.time
+        return { "currentTime": time, "isFinished": false, "duration": 0 }
+    end function
+
     function actionChoices(saved as dynamic, words as object, item = invalid as dynamic) as object
         choices = []
         finished = saved <> invalid and saved.isFinished = true
         started = saved <> invalid and saved.currentTime <> invalid and saved.currentTime >= 1
         if finished
-            choices.push({ "title": words.playAgain, "resumeAt": 0 })
+            choices.push({ "title": words.playAgain, "resumeAt": 0, "icon": "play" })
         else if started
-            choices.push({ "title": words.resume, "resumeAt": -1 })
-            choices.push({ "title": words.startOver, "resumeAt": 0 })
+            choices.push({ "title": words.resume, "resumeAt": -1, "icon": "play" })
+            choices.push({ "title": words.startOver, "resumeAt": 0, "icon": "restart" })
         else
-            choices.push({ "title": words.play, "resumeAt": -1 })
+            choices.push({ "title": words.play, "resumeAt": -1, "icon": "play" })
         end if
         ' going to the series and authors: { title, go } where go is a navigation target
         if item <> invalid and item.libraryId <> invalid
             allSeries = books.namedList(item, "series")
             for each entry in allSeries
-                choices.push({ "title": books.goLabel(words.goSeries, entry.name, allSeries.count()), "go": books.seriesTarget(item.libraryId, entry.id, entry.name) })
+                choices.push({ "title": books.goLabel(words.goSeries, entry.name, allSeries.count()), "go": books.seriesTarget(item.libraryId, entry.id, entry.name), "icon": "series" })
             end for
             people = books.namedList(item, "authors")
             for each entry in people
-                choices.push({ "title": books.goLabel(words.goAuthor, entry.name, people.count()), "go": books.authorTarget(item.libraryId, entry.id, entry.name) })
+                choices.push({ "title": books.goLabel(words.goAuthor, entry.name, people.count()), "go": books.authorTarget(item.libraryId, entry.id, entry.name), "icon": "authors" })
             end for
         end if
+        ' a book not started can be put in Continue Listening
+        if not started and not finished then choices.push({ "title": words.addContinue, "addContinue": true, "icon": "plus" })
         if finished
-            choices.push({ "title": words.markNotFinished, "mark": true })
+            ' the green tick: pressing it puts the book back to not started
+            choices.push({ "title": words.markNotStarted, "notStarted": true, "icon": "check", "done": true })
         else
-            choices.push({ "title": words.markFinished, "mark": true })
+            choices.push({ "title": words.markFinished, "mark": true, "icon": "check", "done": false })
+            ' a book part way through can also be put back to not started
+            if started then choices.push({ "title": words.markNotStarted, "notStarted": true })
         end if
-        ' a book part way through can also be put back to not started
-        if started and not finished then choices.push({ "title": words.markNotStarted, "notStarted": true })
         return choices
     end function
 

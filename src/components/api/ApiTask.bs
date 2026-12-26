@@ -54,6 +54,7 @@ function handle(op as string, params as object) as object
     if op = "marks" then return loadMarks()
     if op = "toggleFinished" then return toggleFinished(params)
     if op = "markNotStarted" then return markNotStarted(params)
+    if op = "addContinue" then return addContinue(params)
     if op = "delete" then return authorized("DELETE", params.path, "")
     if op = "setLibrary" then return setLibrary(params)
     if op = "get" then return authorized("GET", params.path, "")
@@ -99,8 +100,8 @@ function loadMarks() as object
     return success(books.marksFrom(result.data.mediaProgress))
 end function
 
-' Mark a book finished, or not finished if it already is. Not finished also puts the
-' listening position back to the start; that is how Audiobookshelf treats it.
+' Mark a book finished, or not finished if it already is. Finishing a book drops the place you
+' were at; not finished just puts it back in Continue Listening.
 function toggleFinished(params as object) as object
     path = "/api/me/progress/" + params.itemId
     current = authorized("GET", path, "")
@@ -118,6 +119,12 @@ end function
 
 ' Put a book back to not started by discarding its progress record. Marking it "not
 ' finished" does nothing for a book that is part way through, so that is not used here.
+function addContinue(params as object) as object
+    result = authorized("PATCH", "/api/me/progress/" + params.itemId, FormatJson({ "currentTime": 1, "isFinished": false, "hideFromContinueListening": false }))
+    if not result.ok then return result
+    return success({ "state": "added" })
+end function
+
 function markNotStarted(params as object) as object
     current = authorized("GET", "/api/me/progress/" + params.itemId, "")
     ' nothing recorded means it is already not started

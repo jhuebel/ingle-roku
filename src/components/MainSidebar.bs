@@ -15,7 +15,7 @@ function sidebarSections() as object
     if screen.subtype() = "LibraryScreen" then current = screen.params.kind
     if current = "books" and screen.params.filter = invalid then current = "all"
 
-    return menu.sections(m.home.libraries, m.home.libraryId, current, m.account.username)
+    return menu.sections(m.home.libraries, m.home.libraryId, current, m.account.username, playerActive())
 end function
 
 sub openSidebar()
@@ -106,6 +106,10 @@ sub onSidebarChosen(event as object)
     end if
     if action = "pickLibrary"
         showLibraryPicker()
+        return
+    end if
+    if action = "playing"
+        openPlayer()
         return
     end if
 

@@ -86,10 +86,26 @@ def library(line, poly, ring, disc, rrect, d, k):
 def chevron(line, poly, ring, disc, rrect, d, k):
     line([(6, 9), (12, 15), (18, 9)], BASE, 2.4)
 
+def playing(line, poly, ring, disc, rrect, d, k):
+    ring(12, 12, 9, BASE)
+    poly([(10, 8), (10, 16), (16, 12)], ACC, fill=True)
+def play(line, poly, ring, disc, rrect, d, k):
+    poly([(7, 4.5), (7, 19.5), (19.5, 12)], BASE, fill=True)
+def pause(line, poly, ring, disc, rrect, d, k):
+    rrect(6, 4.5, 10.5, 19.5, BASE, fill=True, r=.8); rrect(13.5, 4.5, 18, 19.5, BASE, fill=True, r=.8)
+
+def check(line, poly, ring, disc, rrect, d, k):
+    line([(5.5, 12.5), (10, 17), (18.5, 7)], BASE, 2.6)
+def plus(line, poly, ring, disc, rrect, d, k):
+    line([(12, 5), (12, 19)], BASE, 2.6); line([(5, 12), (19, 12)], BASE, 2.6)
+def restart(line, poly, ring, disc, rrect, d, k):
+    d.arc((5 * k, 5 * k, 19 * k, 19 * k), 320, 250, fill=BASE, width=int(2.2 * k))
+    poly([(9.4, 1.9), (9.4, 8.9), (14.4, 5.4)], ACC, fill=True)
+
 os.makedirs(OUT, exist_ok=True)
 for fn, name in ((home, "home"), (books, "books"), (series, "series"), (authors, "authors"), (collections, "collections"),
                  (search, "search"), (stats, "stats"), (settings, "settings"), (switch, "switch"), (signout, "signout"),
-                 (library, "library"), (chevron, "chevron")):
+                 (library, "library"), (chevron, "chevron"), (playing, "playing"), (play, "play"), (pause, "pause"), (check, "check"), (restart, "restart"), (plus, "plus")):
     make(fn, name)
 
 if len(sys.argv) > 3 and sys.argv[3] == "pill":      # Roku: the gold highlight behind the focused row
@@ -97,3 +113,9 @@ if len(sys.argv) > 3 and sys.argv[3] == "pill":      # Roku: the gold highlight 
     pill = Image.new("RGBA", (W * k, H * k), (255, 255, 255, 0))
     ImageDraw.Draw(pill).rounded_rectangle((0, 0, W * k - 1, H * k - 1), H * k // 2, fill=(255, 255, 255, 255))
     pill.resize((W, H), Image.LANCZOS).save(os.path.join(OUT, "nav_pill.png"))
+
+if len(sys.argv) > 3 and sys.argv[3] == "pill":      # Roku: the round play/pause button on the mini player
+    D, k = 64, 4
+    disc = Image.new("RGBA", (D * k, D * k), (255, 255, 255, 0))
+    ImageDraw.Draw(disc).ellipse((0, 0, D * k - 1, D * k - 1), fill=(255, 255, 255, 255))
+    disc.resize((D, D), Image.LANCZOS).save(os.path.join(OUT, "nav_disc.png"))

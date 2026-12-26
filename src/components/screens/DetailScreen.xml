@@ -4,6 +4,8 @@
     <field id="api" type="node" />
     <field id="params" type="assocarray" onChange="onParams" />
     <field id="navigate" type="assocarray" alwaysNotify="true" />
+    <!-- the book the player has loaded: its itemId and time, or empty -->
+    <field id="live" type="assocarray" />
     <field id="closed" type="boolean" alwaysNotify="true" />
     <function name="refresh" />
   </interface>
@@ -11,7 +13,7 @@
     <!-- holds focus so remote keys reach this screen -->
     <Group id="keys" focusable="true" />
     <Wash id="wash" />
-    <Poster id="cover" translation="[120,110]" width="680" height="420" loadDisplayMode="scaleToFit" />
+    <Poster id="cover" translation="[120,60]" width="680" height="720" loadDisplayMode="scaleToFit" />
     <LayoutGroup translation="[880,190]" itemSpacings="[10]">
       <Label id="title" width="940" wrap="true" maxLines="2" font="font:LargeBoldSystemFont" />
       <Label id="series" width="940" font="font:SmallSystemFont" color="0xD6AE5CFF" />
@@ -21,7 +23,8 @@
       <Label id="progress" width="940" font="font:SmallSystemFont" color="0xD6AE5CFF" />
       <Label id="description" width="940" wrap="true" maxLines="8" font="font:SmallestSystemFont" />
     </LayoutGroup>
-    <Group id="actions" translation="[180,556]" />
+    <Group id="actions" translation="[180,800]" />
+    <Label id="caption" translation="[120,898]" width="680" height="44" horizAlign="center" font="font:MediumSystemFont" color="0xC9D1DEFF" />
     <Label id="status" translation="[880,600]" width="940" wrap="true" maxLines="2" />
   </children>
 </component>

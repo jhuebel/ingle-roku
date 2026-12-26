@@ -243,28 +243,45 @@ namespace tests
 
         @it("offers the right choices for a book")
         function _()
-            words = { "play": "Play", "resume": "Resume", "startOver": "Start over", "playAgain": "Play again", "markFinished": "Mark finished", "markNotFinished": "Mark not finished", "markNotStarted": "Mark not started", "finished": "Finished", "listened": "listened", "left": "left" }
+            words = { "play": "Play", "resume": "Resume", "startOver": "Start over", "playAgain": "Play again", "markFinished": "Mark finished", "addContinue": "Add to continue", "markNotStarted": "Mark not started", "finished": "Finished", "listened": "listened", "left": "left" }
             fresh = books.actionChoices(invalid, words)
-            m.assertEqual(fresh.count(), 2)
+            m.assertEqual(fresh.count(), 3)
             m.assertEqual(fresh[0].title, "Play")
-            m.assertEqual(fresh[1].title, "Mark finished")
+            m.assertEqual(fresh[1].title, "Add to continue")
+            m.assertTrue(fresh[1].doesExist("addContinue"))
+            m.assertEqual(fresh[2].title, "Mark finished")
+            m.assertEqual(fresh[0].icon, "play")
+            m.assertFalse(fresh[2].done)
             started = books.actionChoices({ "currentTime": 600, "isFinished": false }, words)
             m.assertEqual(started.count(), 4)
             m.assertEqual(started[0].title, "Resume")
             m.assertEqual(started[1].title, "Start over")
+            m.assertEqual(started[1].icon, "restart")
             m.assertEqual(started[2].title, "Mark finished")
             m.assertEqual(started[3].title, "Mark not started")
             m.assertTrue(started[3].doesExist("notStarted"))
             done = books.actionChoices({ "currentTime": 600, "isFinished": true }, words)
             m.assertEqual(done.count(), 2)
             m.assertEqual(done[0].title, "Play again")
-            m.assertEqual(done[1].title, "Mark not finished")
-            m.assertTrue(done[1].doesExist("mark"))
+            m.assertEqual(done[1].title, "Mark not started")
+            m.assertTrue(done[1].done)
+            m.assertTrue(done[1].doesExist("notStarted"))
+        end function
+
+        @it("treats the book the player has loaded as started before the server says so")
+        function _()
+            live = { "itemId": "b1", "time": 42 }
+            m.assertEqual(books.withLive(invalid, live, "b1").currentTime, 42)
+            m.assertEqual(books.withLive({ "currentTime": 0, "isFinished": false }, { "itemId": "b1", "time": 0 }, "b1").currentTime, 1.0)
+            m.assertInvalid(books.withLive(invalid, live, "other"))
+            m.assertInvalid(books.withLive(invalid, {}, "b1"))
+            m.assertEqual(books.withLive({ "currentTime": 600, "isFinished": false }, live, "b1").currentTime, 600)
+            m.assertTrue(books.withLive({ "currentTime": 600, "isFinished": true }, live, "b1").isFinished)
         end function
 
         @it("offers going to a book's series and authors")
         function _()
-            words = { "play": "Play", "resume": "Resume", "startOver": "Start over", "playAgain": "Again", "markFinished": "Mark", "markNotFinished": "Unmark", "goSeries": "Go to series", "goAuthor": "Go to author" }
+            words = { "play": "Play", "resume": "Resume", "startOver": "Start over", "playAgain": "Again", "markFinished": "Mark", "addContinue": "Add", "markNotStarted": "Reset", "goSeries": "Go to series", "goAuthor": "Go to author" }
             item = { "libraryId": "lib1", "media": { "metadata": {
                 "series": [{ "id": "s1", "name": "Saga" }],
                 "authors": [{ "id": "a1", "name": "One" }, { "id": "a2", "name": "Two" }]
@@ -274,12 +291,12 @@ namespace tests
             for each choice in choices
                 titles.push(choice.title)
             end for
-            m.assertEqual(titles.join("|"), "Play|Go to series|Go to author: One|Go to author: Two|Mark")
+            m.assertEqual(titles.join("|"), "Play|Go to series|Go to author: One|Go to author: Two|Add|Mark")
             m.assertEqual(choices[1].go.sort, "sequence")
             m.assertEqual(choices[1].go.libraryId, "lib1")
             m.assertEqual(choices[2].go.kind, "books")
             alone = books.actionChoices(invalid, words, { "libraryId": "lib1", "media": { "metadata": { "authors": [], "series": [] } } })
-            m.assertEqual(alone.count(), 2)
+            m.assertEqual(alone.count(), 3)
         end function
 
         @it("shortens long names in the go-to labels")
@@ -608,6 +625,17 @@ namespace tests
                 actions.push(entry.action)
             end for
             m.assertEqual(actions.join(","), "stats,settings,switch,signout")
+        end function
+
+        @it("puts Now playing first in Browse only while a book is loaded")
+        function _()
+            idle = menu.sections([{ "id": "l1", "name": "Books" }], "l1", "home", "Alex")
+            m.assertEqual(idle[0].entries[0].action, "home")
+            busy = menu.sections([{ "id": "l1", "name": "Books" }], "l1", "home", "Alex", true)
+            m.assertEqual(busy[0].entries[0].action, "playing")
+            m.assertEqual(busy[0].entries[0].icon, "playing")
+            m.assertEqual(busy[0].entries.count(), idle[0].entries.count() + 1)
+            m.assertFalse(busy[0].entries[0].current)
         end function
 
         @it("still lists the user when libraries have not loaded")
