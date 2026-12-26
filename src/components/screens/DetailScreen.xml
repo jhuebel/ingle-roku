@@ -22,6 +22,7 @@
       <Label id="description" width="940" wrap="true" maxLines="8" font="font:SmallestSystemFont" />
     </LayoutGroup>
     <Group id="actions" translation="[180,556]" />
+    <Label id="caption" translation="[180,0]" width="760" height="40" font="font:SmallSystemFont" color="0xC9D1DEFF" />
     <Label id="status" translation="[880,600]" width="940" wrap="true" maxLines="2" />
   </children>
 </component>

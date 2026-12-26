@@ -166,20 +166,20 @@ namespace books
         if item <> invalid and item.libraryId <> invalid
             allSeries = books.namedList(item, "series")
             for each entry in allSeries
-                choices.push({ "title": books.goLabel(words.goSeries, entry.name, allSeries.count()), "go": books.seriesTarget(item.libraryId, entry.id, entry.name) })
+                choices.push({ "title": books.goLabel(words.goSeries, entry.name, allSeries.count()), "go": books.seriesTarget(item.libraryId, entry.id, entry.name), "icon": "series" })
             end for
             people = books.namedList(item, "authors")
             for each entry in people
-                choices.push({ "title": books.goLabel(words.goAuthor, entry.name, people.count()), "go": books.authorTarget(item.libraryId, entry.id, entry.name) })
+                choices.push({ "title": books.goLabel(words.goAuthor, entry.name, people.count()), "go": books.authorTarget(item.libraryId, entry.id, entry.name), "icon": "authors" })
             end for
         end if
         if finished
-            choices.push({ "title": words.markNotFinished, "mark": true })
+            choices.push({ "title": words.markNotFinished, "mark": true, "icon": "restart" })
         else
-            choices.push({ "title": words.markFinished, "mark": true })
+            choices.push({ "title": words.markFinished, "mark": true, "icon": "check" })
         end if
         ' a book part way through can also be put back to not started
-        if started and not finished then choices.push({ "title": words.markNotStarted, "notStarted": true })
+        if started and not finished then choices.push({ "title": words.markNotStarted, "notStarted": true, "icon": "restart" })
         return choices
     end function
 
