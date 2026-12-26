@@ -99,8 +99,8 @@ function loadMarks() as object
     return success(books.marksFrom(result.data.mediaProgress))
 end function
 
-' Mark a book finished, or not finished if it already is. Not finished also puts the
-' listening position back to the start; that is how Audiobookshelf treats it.
+' Mark a book finished, or not finished if it already is. Finishing a book drops the place you
+' were at; not finished just puts it back in Continue Listening.
 function toggleFinished(params as object) as object
     path = "/api/me/progress/" + params.itemId
     current = authorized("GET", path, "")

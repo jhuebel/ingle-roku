@@ -141,7 +141,7 @@ end sub
 function bookWords() as object
     return {
         "play": tr("Play"), "resume": tr("Resume"), "startOver": tr("Start from the beginning"), "playAgain": tr("Play again"),
-        "markFinished": tr("Mark as finished"), "markNotFinished": tr("Mark as not finished"), "markNotStarted": tr("Mark as not started"),
+        "markFinished": tr("Mark as finished"), "markNotFinished": tr("Add to Continue Listening"), "markNotStarted": tr("Mark as not started"),
         "goSeries": tr("Go to series"), "goAuthor": tr("Go to author"),
         "finished": tr("Finished"), "listened": tr("listened"), "left": tr("left")
     }

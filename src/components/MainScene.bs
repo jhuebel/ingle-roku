@@ -415,7 +415,7 @@ end sub
 function bookWords() as object
     return {
         "play": tr("Play"), "resume": tr("Resume"), "startOver": tr("Start from the beginning"), "playAgain": tr("Play again"),
-        "markFinished": tr("Mark as finished"), "markNotFinished": tr("Mark as not finished"), "markNotStarted": tr("Mark as not started"),
+        "markFinished": tr("Mark as finished"), "markNotFinished": tr("Add to Continue Listening"), "markNotStarted": tr("Mark as not started"),
         "goSeries": tr("Go to series"), "goAuthor": tr("Go to author"),
         "finished": tr("Finished"), "listened": tr("listened"), "left": tr("left")
     }
@@ -465,17 +465,18 @@ sub onBookOption(event as object)
     end if
 end sub
 
-' Marking a finished book not finished also puts its position back to the start, so ask first.
+' Marking a book finished loses where you were in it, so ask first. Marking it not finished
+' only puts it back in Continue Listening.
 sub askToggleFinished(target as object)
-    if target.finished <> true
+    if target.finished = true
         toggleFinished(target)
         return
     end if
     m.pendingToggle = target
     dialog = CreateObject("roSGNode", "StandardMessageDialog")
-    dialog.title = tr("Mark as not finished?")
-    dialog.message = [tr("This also puts your listening position back to the start of the book.")]
-    dialog.buttons = [tr("Cancel"), tr("Mark as not finished")]
+    dialog.title = tr("Mark as finished?")
+    dialog.message = [tr("Your place in the book will not be kept.")]
+    dialog.buttons = [tr("Cancel"), tr("Mark as finished")]
     dialog.observeField("buttonSelected", "onToggleChoice")
     m.top.dialog = dialog
 end sub
