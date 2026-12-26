@@ -41,6 +41,7 @@
       itemSize="[874,92]"
       itemSpacing="[0,10]"
       numRows="2"
+      vertFocusAnimationStyle="floatingFocus"
       wrap="false"
       drawFocusFeedback="false" />
     <Label id="rokuNote" translation="[926,916]" width="874" height="50" wrap="true" maxLines="2" font="font:SmallestSystemFont" color="0x6B7A90FF" />
