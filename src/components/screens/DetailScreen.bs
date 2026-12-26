@@ -105,7 +105,7 @@ sub onItem(event as object)
     if m.keepOnMark
         m.keepOnMark = false
         for i = 0 to m.shown.count() - 1
-            if m.shown[i].doesExist("mark") then m.index = i
+            if m.shown[i].icon = "check" then m.index = i
         end for
     end if
     if m.index >= m.shown.count() then m.index = 0
@@ -141,7 +141,7 @@ end sub
 function bookWords() as object
     return {
         "play": tr("Play"), "resume": tr("Resume"), "startOver": tr("Start from the beginning"), "playAgain": tr("Play again"),
-        "markFinished": tr("Mark as finished"), "markNotFinished": tr("Add to Continue Listening"), "markNotStarted": tr("Mark as not started"),
+        "markFinished": tr("Mark as finished"), "addContinue": tr("Add to Continue Listening"), "markNotStarted": tr("Mark as not started"),
         "goSeries": tr("Go to series"), "goAuthor": tr("Go to author"),
         "finished": tr("Finished"), "listened": tr("listened"), "left": tr("left")
     }
@@ -166,6 +166,11 @@ function onKeyEvent(key as string, press as boolean) as boolean
         choice = m.shown[m.index]
         if choice.doesExist("mark")
             markBook()
+        else if choice.doesExist("notStarted")
+            m.keepOnMark = true
+            m.top.navigate = { "screen": "markNotStarted", "itemId": m.top.params.itemId, "title": m.title_ }
+        else if choice.doesExist("addContinue")
+            m.top.navigate = { "screen": "addContinue", "itemId": m.top.params.itemId, "title": m.title_ }
         else if choice.doesExist("go")
             m.top.navigate = choice.go
         else

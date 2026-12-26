@@ -173,13 +173,16 @@ namespace books
                 choices.push({ "title": books.goLabel(words.goAuthor, entry.name, people.count()), "go": books.authorTarget(item.libraryId, entry.id, entry.name), "icon": "authors" })
             end for
         end if
+        ' a book not started can be put in Continue Listening
+        if not started and not finished then choices.push({ "title": words.addContinue, "addContinue": true, "icon": "plus" })
         if finished
-            choices.push({ "title": words.markNotFinished, "mark": true, "icon": "check", "done": true })
+            ' the green tick: pressing it puts the book back to not started
+            choices.push({ "title": words.markNotStarted, "notStarted": true, "icon": "check", "done": true })
         else
             choices.push({ "title": words.markFinished, "mark": true, "icon": "check", "done": false })
+            ' a book part way through can also be put back to not started
+            if started then choices.push({ "title": words.markNotStarted, "notStarted": true })
         end if
-        ' a book part way through can also be put back to not started
-        if started and not finished then choices.push({ "title": words.markNotStarted, "notStarted": true })
         return choices
     end function
 

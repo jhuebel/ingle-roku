@@ -415,7 +415,7 @@ end sub
 function bookWords() as object
     return {
         "play": tr("Play"), "resume": tr("Resume"), "startOver": tr("Start from the beginning"), "playAgain": tr("Play again"),
-        "markFinished": tr("Mark as finished"), "markNotFinished": tr("Add to Continue Listening"), "markNotStarted": tr("Mark as not started"),
+        "markFinished": tr("Mark as finished"), "addContinue": tr("Add to Continue Listening"), "markNotStarted": tr("Mark as not started"),
         "goSeries": tr("Go to series"), "goAuthor": tr("Go to author"),
         "finished": tr("Finished"), "listened": tr("listened"), "left": tr("left")
     }
@@ -458,6 +458,8 @@ sub onBookOption(event as object)
         askToggleFinished(target)
     else if choice.doesExist("notStarted")
         markNotStarted(m.optionTarget)
+    else if choice.doesExist("addContinue")
+        addToContinue(m.optionTarget)
     else if choice.doesExist("go")
         navigate(choice.go)
     else
@@ -493,6 +495,22 @@ end sub
 sub toggleFinished(target as object)
     stopIfPlaying(target.itemId)
     sendRequest(m.api, "toggleFinished", { "itemId": target.itemId, "title": target.title }, "onToggled")
+end sub
+
+' Give a book not started a first second of progress, which is what puts it in Continue Listening.
+sub addToContinue(target as object)
+    sendRequest(m.api, "addContinue", { "itemId": target.itemId, "title": target.title }, "onAddedToContinue")
+end sub
+
+sub onAddedToContinue(event as object)
+    response = event.getData()
+    if not response.ok
+        showToast(messages.forError(response.error))
+        return
+    end if
+    showToast(event.getRoSGNode().params.title + ": " + tr("added to Continue Listening"))
+    screen = topScreen()
+    if screen <> invalid then screen.callFunc("refresh", invalid)
 end sub
 
 sub markNotStarted(target as object)
@@ -567,6 +585,10 @@ sub navigate(target as object)
     end if
     if target.screen = "markNotStarted"
         markNotStarted(target)
+        return
+    end if
+    if target.screen = "addContinue"
+        addToContinue(target)
         return
     end if
     if target.screen = "library"

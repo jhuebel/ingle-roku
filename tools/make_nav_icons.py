@@ -96,6 +96,8 @@ def pause(line, poly, ring, disc, rrect, d, k):
 
 def check(line, poly, ring, disc, rrect, d, k):
     line([(5.5, 12.5), (10, 17), (18.5, 7)], BASE, 2.6)
+def plus(line, poly, ring, disc, rrect, d, k):
+    line([(12, 5), (12, 19)], BASE, 2.6); line([(5, 12), (19, 12)], BASE, 2.6)
 def restart(line, poly, ring, disc, rrect, d, k):
     d.arc((5 * k, 5 * k, 19 * k, 19 * k), 320, 250, fill=BASE, width=int(2.2 * k))
     poly([(9.4, 1.9), (9.4, 8.9), (14.4, 5.4)], ACC, fill=True)
@@ -103,7 +105,7 @@ def restart(line, poly, ring, disc, rrect, d, k):
 os.makedirs(OUT, exist_ok=True)
 for fn, name in ((home, "home"), (books, "books"), (series, "series"), (authors, "authors"), (collections, "collections"),
                  (search, "search"), (stats, "stats"), (settings, "settings"), (switch, "switch"), (signout, "signout"),
-                 (library, "library"), (chevron, "chevron"), (playing, "playing"), (play, "play"), (pause, "pause"), (check, "check"), (restart, "restart")):
+                 (library, "library"), (chevron, "chevron"), (playing, "playing"), (play, "play"), (pause, "pause"), (check, "check"), (restart, "restart"), (plus, "plus")):
     make(fn, name)
 
 if len(sys.argv) > 3 and sys.argv[3] == "pill":      # Roku: the gold highlight behind the focused row
