@@ -3,7 +3,7 @@
 </p>
 
 **Ingle Audiobook Player** is an **unofficial** [Audiobookshelf](https://www.audiobookshelf.org) audiobook player for Roku.
-*Ingle* is the Scots word for a fireside or hearth. The app was called Homeshelf until version 1.6.0.
+*Ingle* is the Scots word for a fireside or hearth. The app was called Homeshelf until version 2.0.0.
 Browse your library and listen from the couch, with your progress kept in sync with the server.
 
 > Ingle is an independent project. It is not made by, affiliated with, or endorsed by
