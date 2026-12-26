@@ -21,7 +21,6 @@ Homeshelf is now **Ingle** (Ingle Audiobook Player): a new name, a new look and 
 - **Settings fits above the mini player**, and the "For this Roku" list no longer scrolls away from the first section.
 
 ### Good to know
-- If part of the screen looks cut off, check the Roku's display settings: 1080p on a 4K TV with auto-fit on crops the edges.
 - The channel keeps its place in the Channel Store. Its name changes to Ingle Audiobook Player.
 - Ingle is an unofficial app and is not affiliated with Audiobookshelf.
 
