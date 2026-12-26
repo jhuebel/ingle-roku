@@ -57,8 +57,8 @@ sub paintFocus()
     end for
     ' row 0 is the progress bar
     if m.row = 0
-        m.bar.color = "0xFFD54FFF"
-        m.knob.blendColor = "0xFFD54FFF"
+        m.bar.color = "0xD6AE5CFF"
+        m.knob.blendColor = "0xD6AE5CFF"
         m.knob.width = 34
         m.knob.height = 34
     else
@@ -118,7 +118,7 @@ sub showBadges(text as string)
     for each item in text.split("|")
         label = CreateObject("roSGNode", "Label")
         label.font = "font:SmallestSystemFont"
-        label.color = "0xE8E8F0FF"
+        label.color = "0xE6EBF3FF"
         label.text = item
         width = Int(label.boundingRect().width) + 28
         pill = m.badges.createChild("Rectangle")

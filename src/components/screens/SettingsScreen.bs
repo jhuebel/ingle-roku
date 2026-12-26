@@ -39,11 +39,47 @@ sub renderDevice()
     row.title = tr("Screensaver after")
     row.description = device.minutesText(m.deviceValues.screensaverMinutes)
     row.shortDescriptionLine1 = tr("OK to choose")
+    style = root.createChild("ContentNode")
+    style.addFields({ "layout": "", "columns": 0, "dimmed": false })
+    style.title = tr("Screensaver style")
+    style.description = device.styleText(m.deviceValues.screensaverStyle)
+    style.shortDescriptionLine1 = tr("OK to choose")
     m.deviceList.content = root
 end sub
 
-' The delays on offer, in a list, with the current one marked.
+' The row picked: the delay, or the style of screensaver.
 sub onDeviceSelected()
+    if m.deviceList.itemSelected = 1 then showStyleChoices() else showDelayChoices()
+end sub
+
+sub showStyleChoices()
+    dialog = CreateObject("roSGNode", "StandardMessageDialog")
+    dialog.title = tr("Screensaver style")
+    buttons = []
+    for style = 0 to 1
+        text = device.styleText(style)
+        if style = m.deviceValues.screensaverStyle then text = text + "  (" + tr("current") + ")"
+        buttons.push(text)
+    end for
+    buttons.push(tr("Cancel"))
+    dialog.buttons = buttons
+    dialog.observeField("buttonSelected", "onStylePicked")
+    m.top.getScene().dialog = dialog
+end sub
+
+sub onStylePicked(event as object)
+    dialog = event.getRoSGNode()
+    index = dialog.buttonSelected
+    dialog.close = true
+    if index < 0 or index > 1 then return
+    m.deviceValues.screensaverStyle = index
+    renderDevice()
+    sendRequest(m.top.api, "setDevice", { "key": "screensaverStyle", "value": index }, "")
+    m.top.deviceChanged = { "key": "screensaverStyle", "value": index }
+end sub
+
+' The delays on offer, in a list, with the current one marked.
+sub showDelayChoices()
     dialog = CreateObject("roSGNode", "StandardMessageDialog")
     dialog.title = tr("Screensaver after")
     buttons = []

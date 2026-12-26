@@ -35,7 +35,7 @@ sub drawPreview(layout as string, columns as integer)
                 cell.translation = [column * (tile + gap), row * (height / 2 + gap / 2)]
                 cell.width = tile
                 cell.height = Int(height / 2 - gap / 2)
-                cell.color = "0x4A5A78FF"
+                cell.color = "0x4A5E7AFF"
             end for
         end for
     else if layout = "avatar"
@@ -51,7 +51,7 @@ sub drawPreview(layout as string, columns as integer)
             bar.translation = [0, row * 24]
             bar.width = width
             bar.height = 16
-            bar.color = "0x4A5A78FF"
+            bar.color = "0x4A5E7AFF"
         end for
     end if
     ' the picture sits left of the hint; with no picture the hint has the room
@@ -69,5 +69,5 @@ sub onFocusChange()
     ' the row is only lit while its own list has the focus (the screen has two lists)
     focused = m.top.focusPercent > 0.5 and m.top.itemHasFocus
     m.bar.visible = focused
-    if focused then m.back.color = "0x20202EFF" else m.back.color = "0x181824FF"
+    if focused then m.back.color = "0x17263EFF" else m.back.color = "0x101B2EFF"
 end sub

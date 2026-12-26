@@ -8,6 +8,7 @@ import "pkg:/source/lib/Prefs.bs"
 import "pkg:/source/lib/SidebarMenu.bs"
 import "pkg:/source/lib/Palette.bs"
 import "pkg:/source/lib/Afterglow.bs"
+import "pkg:/source/lib/Aurora.bs"
 import "pkg:/source/lib/ClockText.bs"
 import "pkg:/source/lib/DeepLink.bs"
 
@@ -633,11 +634,49 @@ namespace tests
             m.assertEqual(device.of({ "screensaverMinutes": "5" }).screensaverMinutes, 5)
         end function
 
+        @it("defaults the style to Mirrie Dancers and keeps only the two styles")
+        function _()
+            m.assertEqual(device.of(invalid).screensaverStyle, 1)
+            m.assertEqual(device.of({ "screensaverStyle": 0 }).screensaverStyle, 0)
+            m.assertEqual(device.of({ "screensaverStyle": 2 }).screensaverStyle, 1)
+            m.assertEqual(device.styleText(0), "Afterglow")
+            m.assertEqual(device.styleText(1), "Mirrie Dancers")
+        end function
+
         @it("says the delay in words")
         function _()
             m.assertEqual(device.minutesText(0), "Off")
             m.assertEqual(device.minutesText(1), "1 minute")
             m.assertEqual(device.minutesText(15), "15 minutes")
+        end function
+
+        @describe("Mirrie Dancers")
+
+        @it("has six forms, each with pictures that move")
+        function _()
+            forms = aurora.scenes()
+            m.assertEqual(forms.count(), 6)
+            for each form in forms
+                m.assertTrue(form.count() > 0)
+                for each spec in form
+                    moves = aurora.motions(spec, "sprite0")
+                    m.assertTrue(moves.count() > 0)
+                    for each move in moves
+                        m.assertEqual(move.keys.count(), move.values.count())
+                        m.assertTrue(move.duration > 0)
+                    end for
+                end for
+            end for
+        end function
+
+        @it("fades in, holds, fades out and rests on black")
+        function _()
+            m.assertEqual(aurora.stage(0), "in")
+            m.assertEqual(aurora.stage(7), "in")
+            m.assertEqual(aurora.stage(8), "hold")
+            m.assertEqual(aurora.stage(34), "out")
+            m.assertEqual(aurora.stage(42), "dark")
+            m.assertEqual(aurora.stage(55), "dark")
         end function
 
         @describe("when it starts")

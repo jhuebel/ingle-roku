@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the release zip that can be sideloaded on a Roku in developer mode.
-   npm run package   ->   out/homeshelf-<version>.zip
+   npm run package   ->   out/ingle-<version>.zip
 
 The zip holds only what the app needs: nothing from .env, no dev.json, no tests."""
 import hashlib, re, subprocess, sys, zipfile
@@ -18,7 +18,7 @@ def version():
 
 def main():
     subprocess.run(["npm", "run", "-s", "build"], cwd=ROOT, check=True)
-    name = f"homeshelf-{version()}.zip"
+    name = f"ingle-{version()}.zip"
     target = ROOT / "out" / name
     forbidden = [p for p in STAGING.rglob("*") if p.name in ("dev.json", ".env") or p.suffix == ".map"]
     if forbidden:

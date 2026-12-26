@@ -15,19 +15,19 @@ namespace menu
                 for each library in libraries
                     if library.id = libraryId then name = library.name
                 end for
-                result.push({ "title": tr("Library"), "entries": [{ "action": "pickLibrary", "title": name, "current": true, "chevron": true }] })
+                result.push({ "title": tr("Library"), "entries": [{ "action": "pickLibrary", "title": name, "current": true, "chevron": true, "icon": "library" }] })
             end if
             entries = []
-            for each item in [["home", tr("Home")], ["all", tr("All books")], ["series", tr("Series")], ["authors", tr("Authors")], ["collections", tr("Collections")], ["search", tr("Search")]]
-                entries.push({ "action": item[0], "title": item[1], "current": item[0] = current })
+            for each item in [["home", tr("Home"), "home"], ["all", tr("All books"), "books"], ["series", tr("Series"), "series"], ["authors", tr("Authors"), "authors"], ["collections", tr("Collections"), "collections"], ["search", tr("Search"), "search"]]
+                entries.push({ "action": item[0], "title": item[1], "icon": item[2], "current": item[0] = current })
             end for
             result.push({ "title": tr("Browse"), "entries": entries })
         end if
         result.push({ "title": username, "entries": [
-            { "action": "stats", "title": tr("Your stats") },
-            { "action": "settings", "title": tr("Settings") },
-            { "action": "switch", "title": tr("Switch user") },
-            { "action": "signout", "title": tr("Sign out") }
+            { "action": "stats", "title": tr("Your stats"), "icon": "stats" },
+            { "action": "settings", "title": tr("Settings"), "icon": "settings" },
+            { "action": "switch", "title": tr("Switch user"), "icon": "switch" },
+            { "action": "signout", "title": tr("Sign out"), "icon": "signout" }
         ] })
         return result
     end function

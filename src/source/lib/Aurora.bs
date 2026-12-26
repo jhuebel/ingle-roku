@@ -1,0 +1,129 @@
+' Mirrie Dancers, the aurora screensaver: what each of the six forms is made of and how it moves.
+' Kept apart from the screen code so it can be tested. The Android TV app has the same table.
+'
+' Every picture moves on a gentle loop: a slow drift (a figure of eight), a sway or a spin, a
+' swelling, and a brightness that comes and goes. A form fades in, stays a while, fades out, and
+' the screen rests on true black before the next form begins.
+namespace aurora
+
+    function cycleSeconds() as integer
+        return 56
+    end function
+
+    ' "in" and "out" are the fades, "hold" is the form in full, "dark" is the black rest.
+    function stage(second as integer) as string
+        if second < 8 then return "in"
+        if second < 34 then return "hold"
+        if second < 42 then return "out"
+        return "dark"
+    end function
+
+    function sprite(uri as string, w as integer, h as integer, cx as integer, cy as integer, extra as object) as object
+        result = {
+            "uri": uri, "w": w, "h": h, "cx": cx, "cy": cy,
+            "per": 60, "ax": 0, "ay": 0,
+            "rot": 0.0, "spin": 0,
+            "sx": 0.0, "sy": 0.0, "sp": 20,
+            "op": 1.0, "oa": 0.0, "opd": 20,
+            "ph": 0.0, "tint": ""
+        }
+        for each key in extra
+            result[key] = extra[key]
+        end for
+        return result
+    end function
+
+    ' The six forms, in the order of the reference chart.
+    function scenes() as object
+        ribbonA = "pkg:/images/aurora_ribbon_a.png"
+        ribbonB = "pkg:/images/aurora_ribbon_b.png"
+        curlA = "pkg:/images/aurora_curl_a.png"
+        curlB = "pkg:/images/aurora_curl_b.png"
+        blob = "pkg:/images/afterglow_blob_"
+        return [
+            ' banding: long ribbons across the sky
+            [
+                aurora.sprite(ribbonA, 2200, 420, 960, 340, { "per": 70, "ax": 110, "ay": 30, "rot": 0.05, "sy": 0.12, "sp": 23, "op": 0.9, "oa": 0.1, "opd": 17 }),
+                aurora.sprite(ribbonB, 2200, 420, 960, 560, { "per": 90, "ax": 140, "ay": 36, "rot": 0.06, "sy": 0.15, "sp": 31, "op": 0.75, "oa": 0.2, "opd": 21, "ph": 2.0 }),
+                aurora.sprite(ribbonA, 2200, 420, 960, 150, { "per": 110, "ax": 90, "ay": 20, "rot": 0.04, "sy": 0.1, "sp": 27, "op": 0.5, "oa": 0.2, "opd": 29, "ph": 4.0 })
+            ],
+            ' beaming: columns rising, flickering like keys on a piano
+            [
+                aurora.sprite("pkg:/images/aurora_beams.png", 2100, 700, 960, 740, { "per": 80, "ax": 60, "ay": 10, "sy": 0.18, "sx": 0.03, "sp": 5, "op": 0.75, "oa": 0.25, "opd": 4 }),
+                aurora.sprite("pkg:/images/aurora_beams.png", 2100, 620, 1010, 780, { "per": 62, "ax": 80, "ay": 14, "sy": 0.22, "sp": 3, "op": 0.45, "oa": 0.35, "opd": 3, "ph": 3.0 })
+            ],
+            ' corona: looking up into the rays
+            [
+                aurora.sprite("pkg:/images/aurora_corona.png", 1500, 1500, 960, 520, { "spin": 140, "sx": 0.08, "sy": 0.08, "sp": 11, "op": 0.85, "oa": 0.15, "opd": 13 }),
+                aurora.sprite("pkg:/images/aurora_corona.png", 900, 900, 960, 520, { "spin": -110, "sx": 0.1, "sy": 0.1, "sp": 7, "op": 0.55, "oa": 0.3, "opd": 9, "ph": 2.0 })
+            ],
+            ' substorm: the whole sky fills with curling bands
+            [
+                aurora.sprite(curlA, 2200, 420, 960, 200, { "per": 50, "ax": 160, "ay": 30, "rot": 0.07, "sy": 0.15, "sp": 17, "op": 0.6, "oa": 0.35, "opd": 11 }),
+                aurora.sprite(curlB, 2200, 420, 960, 390, { "per": 64, "ax": 180, "ay": 34, "rot": 0.08, "sy": 0.18, "sp": 19, "op": 0.6, "oa": 0.35, "opd": 14, "ph": 1.5 }),
+                aurora.sprite(curlA, 2200, 420, 960, 590, { "per": 58, "ax": 150, "ay": 30, "rot": 0.09, "sy": 0.15, "sp": 23, "op": 0.55, "oa": 0.4, "opd": 9, "ph": 3.0 }),
+                aurora.sprite(curlB, 2200, 420, 960, 790, { "per": 72, "ax": 170, "ay": 34, "rot": 0.07, "sy": 0.18, "sp": 21, "op": 0.5, "oa": 0.4, "opd": 12, "ph": 4.5 })
+            ],
+            ' swirling: the bands bend into a vortex
+            [
+                aurora.sprite("pkg:/images/aurora_vortex.png", 1500, 1500, 900, 540, { "spin": 80, "sx": 0.05, "sy": 0.05, "sp": 19, "op": 0.9, "oa": 0.1, "opd": 15 }),
+                aurora.sprite("pkg:/images/aurora_vortex.png", 1000, 1000, 1400, 420, { "spin": -60, "sx": 0.08, "sy": 0.08, "sp": 13, "op": 0.5, "oa": 0.3, "opd": 11, "ph": 2.0 })
+            ],
+            ' post-explosion haze: a soft glow that pulses
+            [
+                aurora.sprite(blob + "800.png", 1300, 1300, 700, 520, { "per": 90, "ax": 120, "ay": 60, "sx": 0.1, "sy": 0.1, "sp": 14, "op": 0.45, "oa": 0.3, "opd": 8, "tint": "0x37E187FF" }),
+                aurora.sprite(blob + "700.png", 1100, 1100, 1300, 420, { "per": 110, "ax": 140, "ay": 50, "sx": 0.1, "sy": 0.1, "sp": 17, "op": 0.4, "oa": 0.3, "opd": 6, "ph": 2.0, "tint": "0x28B9C3FF" }),
+                aurora.sprite(blob + "600.png", 900, 900, 1000, 700, { "per": 100, "ax": 130, "ay": 70, "sx": 0.12, "sy": 0.12, "sp": 12, "op": 0.3, "oa": 0.25, "opd": 10, "ph": 4.0, "tint": "0x9A5AD7FF" }),
+                aurora.sprite(blob + "560.png", 800, 800, 500, 300, { "per": 80, "ax": 100, "ay": 50, "sx": 0.1, "sy": 0.1, "sp": 9, "op": 0.3, "oa": 0.25, "opd": 7, "ph": 5.0, "tint": "0x37E187FF" })
+            ]
+        ]
+    end function
+
+    ' The loops that move one picture, each as { target, kind, duration, keys, values }.
+    ' id is the name the picture has in the scene.
+    function motions(spec as object, id as string) as object
+        tau = 6.2831853
+        steps = 12
+        keys = []
+        for i = 0 to steps
+            keys.push(i / steps)
+        end for
+        result = []
+        if spec.ax <> 0 or spec.ay <> 0
+            values = []
+            for i = 0 to steps
+                s = i / steps
+                values.push([spec.cx - spec.w / 2 + spec.ax * Sin(tau * s + spec.ph), spec.cy - spec.h / 2 + spec.ay * Sin(2 * tau * s + spec.ph)])
+            end for
+            result.push({ "target": id + ".translation", "kind": "Vector2DFieldInterpolator", "duration": spec.per, "keys": keys, "values": values })
+        end if
+        if spec.spin <> 0
+            turn = tau
+            if spec.spin < 0 then turn = -tau
+            result.push({ "target": id + ".rotation", "kind": "FloatFieldInterpolator", "duration": Abs(spec.spin), "keys": [0.0, 1.0], "values": [0.0, turn] })
+        else if spec.rot <> 0
+            values = []
+            for i = 0 to steps
+                values.push(spec.rot * Sin(tau * i / steps + spec.ph))
+            end for
+            result.push({ "target": id + ".rotation", "kind": "FloatFieldInterpolator", "duration": spec.per, "keys": keys, "values": values })
+        end if
+        if spec.sx <> 0 or spec.sy <> 0
+            values = []
+            for i = 0 to steps
+                s = tau * i / steps + spec.ph + 1.3
+                values.push([1 + spec.sx * Sin(s), 1 + spec.sy * Sin(s)])
+            end for
+            result.push({ "target": id + ".scale", "kind": "Vector2DFieldInterpolator", "duration": spec.sp, "keys": keys, "values": values })
+        end if
+        if spec.oa <> 0
+            values = []
+            for i = 0 to steps
+                values.push(spec.op + spec.oa * Sin(tau * i / steps + spec.ph + 2.1))
+            end for
+            result.push({ "target": id + ".opacity", "kind": "FloatFieldInterpolator", "duration": spec.opd, "keys": keys, "values": values })
+        end if
+        return result
+    end function
+
+end namespace

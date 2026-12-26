@@ -17,7 +17,7 @@
     <Group id="miniKeys" focusable="true" />
     <Sidebar id="sidebar" visible="false" />
     <Group id="toast" visible="false">
-      <Rectangle id="toastBack" translation="[460,930]" width="1000" height="80" color="0x181824F2" />
+      <Rectangle id="toastBack" translation="[460,930]" width="1000" height="80" color="0x101B2EF2" />
       <Label id="toastText" translation="[460,930]" width="1000" height="80" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" />
     </Group>
     <Timer id="toastTimer" duration="3" />
@@ -27,5 +27,6 @@
     <LabelList id="retryMenu" translation="[710,620]" itemSize="[500,64]" visible="false" />
     <Timer id="idleTimer" duration="10" repeat="true" control="start" />
     <Afterglow id="afterglow" visible="false" />
+    <Aurora id="aurora" visible="false" />
   </children>
 </component>

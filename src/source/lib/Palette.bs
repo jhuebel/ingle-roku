@@ -2,9 +2,9 @@
 ' screensaver's glow. Works on plain pixel data so it can be tested.
 namespace palette
 
-    ' Warm colours to use when a cover has too few colours of its own.
+    ' Colours of the theme (gold, blue, green) to use when a cover has too few colours of its own.
     function fallback() as object
-        return ["0xB8561AFF", "0xD98A2BFF", "0x9C2F1CFF", "0xC47A2EFF"]
+        return ["0x8A6A2AFF", "0xD6AE5CFF", "0x2F5E8FFF", "0x2E6B4AFF"]
     end function
 
     ' pixels holds red, green, blue, alpha for each pixel, row by row. The picture is cut
